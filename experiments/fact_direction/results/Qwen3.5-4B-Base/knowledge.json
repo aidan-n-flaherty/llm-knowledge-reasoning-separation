@@ -1,0 +1,2114 @@
+{
+ "capital:0": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.18256396055221558,
+  "logp_false": -9.134697914123535,
+  "greedy_first_match": true,
+  "top": "France"
+ },
+ "capital:1": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.4426412284374237,
+  "logp_false": -8.413446426391602,
+  "greedy_first_match": true,
+  "top": "Germany"
+ },
+ "capital:2": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.24293185770511627,
+  "logp_false": -11.928975105285645,
+  "greedy_first_match": true,
+  "top": "Spain"
+ },
+ "capital:3": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.7178796529769897,
+  "logp_false": -8.477380752563477,
+  "greedy_first_match": true,
+  "top": "Italy"
+ },
+ "capital:4": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.19133618474006653,
+  "logp_false": -9.789384841918945,
+  "greedy_first_match": true,
+  "top": "Japan"
+ },
+ "capital:5": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.4259820878505707,
+  "logp_false": -12.062288284301758,
+  "greedy_first_match": true,
+  "top": "China"
+ },
+ "capital:6": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.37268370389938354,
+  "logp_false": -11.693761825561523,
+  "greedy_first_match": true,
+  "top": "Russia"
+ },
+ "capital:7": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.22741422057151794,
+  "logp_false": -10.140182495117188,
+  "greedy_first_match": true,
+  "top": "Canada"
+ },
+ "capital:8": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.2675103545188904,
+  "logp_false": -11.074274063110352,
+  "greedy_first_match": true,
+  "top": "Australia"
+ },
+ "capital:9": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.19748608767986298,
+  "logp_false": -10.78750991821289,
+  "greedy_first_match": true,
+  "top": "Egypt"
+ },
+ "capital:10": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.6715490221977234,
+  "logp_false": -8.972070693969727,
+  "greedy_first_match": true,
+  "top": "Greece"
+ },
+ "capital:11": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.11796760559082031,
+  "logp_false": -14.694705963134766,
+  "greedy_first_match": true,
+  "top": "Portugal"
+ },
+ "capital:12": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.32867172360420227,
+  "logp_false": -12.300101280212402,
+  "greedy_first_match": true,
+  "top": "Austria"
+ },
+ "capital:13": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.4459701180458069,
+  "logp_false": -9.56660270690918,
+  "greedy_first_match": true,
+  "top": "Ireland"
+ },
+ "capital:14": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.15213127434253693,
+  "logp_false": -11.336795806884766,
+  "greedy_first_match": true,
+  "top": "Norway"
+ },
+ "capital:15": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.11263522505760193,
+  "logp_false": -8.38115930557251,
+  "greedy_first_match": true,
+  "top": "Sweden"
+ },
+ "capital:16": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.06861191987991333,
+  "logp_false": -10.320860862731934,
+  "greedy_first_match": true,
+  "top": "Finland"
+ },
+ "capital:17": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.22203677892684937,
+  "logp_false": -9.805025100708008,
+  "greedy_first_match": true,
+  "top": "Poland"
+ },
+ "capital:18": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.11603448539972305,
+  "logp_false": -10.872833251953125,
+  "greedy_first_match": true,
+  "top": "Hungary"
+ },
+ "capital:19": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.09336911141872406,
+  "logp_false": -10.680596351623535,
+  "greedy_first_match": true,
+  "top": "Thailand"
+ },
+ "capital:20": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.12060235440731049,
+  "logp_false": -11.657929420471191,
+  "greedy_first_match": true,
+  "top": "Vietnam"
+ },
+ "capital:21": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.11117955297231674,
+  "logp_false": -13.75255298614502,
+  "greedy_first_match": true,
+  "top": "Kenya"
+ },
+ "capital:22": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.18327799439430237,
+  "logp_false": -10.379597663879395,
+  "greedy_first_match": true,
+  "top": "Peru"
+ },
+ "capital:23": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.5811150074005127,
+  "logp_false": -11.794772148132324,
+  "greedy_first_match": true,
+  "top": "Chile"
+ },
+ "capital:24": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.3145830035209656,
+  "logp_false": -13.512369155883789,
+  "greedy_first_match": true,
+  "top": "Argentina"
+ },
+ "capital:25": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.29500529170036316,
+  "logp_false": -7.011941432952881,
+  "greedy_first_match": true,
+  "top": "Cuba"
+ },
+ "capital:26": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.4992920528165996,
+  "logp_false": -11.894725799560547,
+  "greedy_first_match": true,
+  "top": "South Korea"
+ },
+ "capital:27": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.17171533405780792,
+  "logp_false": -14.961991310119629,
+  "greedy_first_match": true,
+  "top": "Iran"
+ },
+ "capital:28": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.2224697470664978,
+  "logp_false": -9.501310348510742,
+  "greedy_first_match": true,
+  "top": "Turkey"
+ },
+ "capital:29": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.18217933177947998,
+  "logp_false": -12.332785606384277,
+  "greedy_first_match": true,
+  "top": "Denmark"
+ },
+ "capital:30": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.41882726550102234,
+  "logp_false": -9.671809196472168,
+  "greedy_first_match": true,
+  "top": "Belgium"
+ },
+ "capital:31": {
+  "rank": 0,
+  "n_cands": 32,
+  "logp_true": -0.38233937323093414,
+  "logp_false": -11.78562068939209,
+  "greedy_first_match": true,
+  "top": "the Netherlands"
+ },
+ "language:0": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.8545864224433899,
+  "logp_false": -13.5502347946167,
+  "greedy_first_match": true,
+  "top": "French"
+ },
+ "language:1": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.9687466621398926,
+  "logp_false": -11.516168594360352,
+  "greedy_first_match": true,
+  "top": "German"
+ },
+ "language:2": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -1.1391546726226807,
+  "logp_false": -14.337300300598145,
+  "greedy_first_match": true,
+  "top": "Spanish"
+ },
+ "language:3": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -1.2596055269241333,
+  "logp_false": -12.014184951782227,
+  "greedy_first_match": true,
+  "top": "Italian"
+ },
+ "language:4": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -1.1895867586135864,
+  "logp_false": -11.253579139709473,
+  "greedy_first_match": true,
+  "top": "Japanese"
+ },
+ "language:5": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -1.6778438091278076,
+  "logp_false": -10.778241157531738,
+  "greedy_first_match": false,
+  "top": "Chinese"
+ },
+ "language:6": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.9067507982254028,
+  "logp_false": -8.244037628173828,
+  "greedy_first_match": true,
+  "top": "Russian"
+ },
+ "language:7": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.3529175817966461,
+  "logp_false": -12.591996192932129,
+  "greedy_first_match": true,
+  "top": "Portuguese"
+ },
+ "language:8": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.9904593825340271,
+  "logp_false": -8.663125991821289,
+  "greedy_first_match": true,
+  "top": "Greek"
+ },
+ "language:9": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.6218129992485046,
+  "logp_false": -10.769182205200195,
+  "greedy_first_match": true,
+  "top": "Turkish"
+ },
+ "language:10": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.5625755786895752,
+  "logp_false": -10.649567604064941,
+  "greedy_first_match": true,
+  "top": "Polish"
+ },
+ "language:11": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.602840006351471,
+  "logp_false": -9.505569458007812,
+  "greedy_first_match": true,
+  "top": "Swedish"
+ },
+ "language:12": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.8336230516433716,
+  "logp_false": -9.477245330810547,
+  "greedy_first_match": true,
+  "top": "Norwegian"
+ },
+ "language:13": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.39782753586769104,
+  "logp_false": -9.79319953918457,
+  "greedy_first_match": true,
+  "top": "Finnish"
+ },
+ "language:14": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.547330379486084,
+  "logp_false": -9.60699462890625,
+  "greedy_first_match": true,
+  "top": "Dutch"
+ },
+ "language:15": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.31528520584106445,
+  "logp_false": -9.84378433227539,
+  "greedy_first_match": true,
+  "top": "Hungarian"
+ },
+ "language:16": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.3350953459739685,
+  "logp_false": -12.138052940368652,
+  "greedy_first_match": true,
+  "top": "Spanish"
+ },
+ "language:17": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -1.1962918043136597,
+  "logp_false": -11.982712745666504,
+  "greedy_first_match": true,
+  "top": "Persian"
+ },
+ "language:18": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.8091501593589783,
+  "logp_false": -11.138836860656738,
+  "greedy_first_match": true,
+  "top": "Thai"
+ },
+ "language:19": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.7590065598487854,
+  "logp_false": -12.56711483001709,
+  "greedy_first_match": true,
+  "top": "Vietnamese"
+ },
+ "language:20": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.6711904406547546,
+  "logp_false": -9.919328689575195,
+  "greedy_first_match": true,
+  "top": "Korean"
+ },
+ "language:21": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.6950178742408752,
+  "logp_false": -12.879796028137207,
+  "greedy_first_match": true,
+  "top": "Hebrew"
+ },
+ "language:22": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -1.038041353225708,
+  "logp_false": -8.024585723876953,
+  "greedy_first_match": true,
+  "top": "Arabic"
+ },
+ "language:23": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.8267549872398376,
+  "logp_false": -5.019705295562744,
+  "greedy_first_match": true,
+  "top": "Danish"
+ },
+ "language:24": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.762483537197113,
+  "logp_false": -15.380087852478027,
+  "greedy_first_match": true,
+  "top": "Ukrainian"
+ },
+ "language:25": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -0.46590572595596313,
+  "logp_false": -12.134896278381348,
+  "greedy_first_match": true,
+  "top": "Romanian"
+ },
+ "language:26": {
+  "rank": 0,
+  "n_cands": 26,
+  "logp_true": -1.490911841392517,
+  "logp_false": -13.180366516113281,
+  "greedy_first_match": true,
+  "top": "Indonesian"
+ },
+ "author:0": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.30638396367430687,
+  "logp_false": -12.096013916190714,
+  "greedy_first_match": true,
+  "top": "William Shakespeare"
+ },
+ "author:1": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.14398033975157887,
+  "logp_false": -15.902445428073406,
+  "greedy_first_match": true,
+  "top": "Jane Austen"
+ },
+ "author:2": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.2778844344429672,
+  "logp_false": -16.988902430050075,
+  "greedy_first_match": true,
+  "top": "George Orwell"
+ },
+ "author:3": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.670431544072926,
+  "logp_false": -7.124874472618103,
+  "greedy_first_match": true,
+  "top": "Leo Tolstoy"
+ },
+ "author:4": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.45682948594912887,
+  "logp_false": -13.758128881454468,
+  "greedy_first_match": true,
+  "top": "Miguel de Cervantes"
+ },
+ "author:5": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.4504203200340271,
+  "logp_false": -13.613854466471821,
+  "greedy_first_match": true,
+  "top": "Homer"
+ },
+ "author:6": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.28278587479144335,
+  "logp_false": -15.558177977509331,
+  "greedy_first_match": true,
+  "top": "Herman Melville"
+ },
+ "author:7": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.5848539718426764,
+  "logp_false": -8.03819593647495,
+  "greedy_first_match": true,
+  "top": "James Joyce"
+ },
+ "author:8": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.5560054210945964,
+  "logp_false": -13.621681059099501,
+  "greedy_first_match": true,
+  "top": "F. Scott Fitzgerald"
+ },
+ "author:9": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -1.5106598414713517,
+  "logp_false": -7.983410545741208,
+  "greedy_first_match": true,
+  "top": "Fyodor Dostoevsky"
+ },
+ "author:10": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6848413646221161,
+  "logp_false": -14.815418371930718,
+  "greedy_first_match": true,
+  "top": "Dante Alighieri"
+ },
+ "author:11": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.2906460170634091,
+  "logp_false": -12.984593965113163,
+  "greedy_first_match": true,
+  "top": "Victor Hugo"
+ },
+ "author:12": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.14961654134094715,
+  "logp_false": -11.492937743663788,
+  "greedy_first_match": true,
+  "top": "Charles Dickens"
+ },
+ "author:13": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.4203641563653946,
+  "logp_false": -12.013404130935669,
+  "greedy_first_match": true,
+  "top": "Mary Shelley"
+ },
+ "author:14": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.7121571823954582,
+  "logp_false": -7.955486297607422,
+  "greedy_first_match": true,
+  "top": "Bram Stoker"
+ },
+ "author:15": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -1.3301645061001182,
+  "logp_false": -12.356810497352853,
+  "greedy_first_match": true,
+  "top": "J. R. R. Tolkien"
+ },
+ "author:16": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.15883264504373074,
+  "logp_false": -13.223927438259125,
+  "greedy_first_match": true,
+  "top": "Harper Lee"
+ },
+ "author:17": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.5515784360468388,
+  "logp_false": -12.402452945709229,
+  "greedy_first_match": true,
+  "top": "Charles Darwin"
+ },
+ "author:18": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.553538228967227,
+  "logp_false": -13.763830322073773,
+  "greedy_first_match": true,
+  "top": "Stephen Hawking"
+ },
+ "author:19": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -1.7051291385141667,
+  "logp_false": -14.330386817455292,
+  "greedy_first_match": true,
+  "top": "Gabriel Garc\u00eda M\u00e1rquez"
+ },
+ "author:20": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -1.2616038742125966,
+  "logp_false": -12.151214122772217,
+  "greedy_first_match": true,
+  "top": "J. D. Salinger"
+ },
+ "author:21": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.3560712225444149,
+  "logp_false": -14.886577636469156,
+  "greedy_first_match": true,
+  "top": "Aldous Huxley"
+ },
+ "author:22": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.36660492420196533,
+  "logp_false": -8.7868662327528,
+  "greedy_first_match": true,
+  "top": "Ernest Hemingway"
+ },
+ "author:23": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.3373971115797758,
+  "logp_false": -11.429125905036926,
+  "greedy_first_match": true,
+  "top": "Lewis Carroll"
+ },
+ "author:24": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.2433400396257639,
+  "logp_false": -9.135408401489258,
+  "greedy_first_match": true,
+  "top": "Karl Marx"
+ },
+ "founder:0": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.3871157467365265,
+  "logp_false": -16.547228813171387,
+  "greedy_first_match": true,
+  "top": "Bill Gates"
+ },
+ "founder:1": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.5508858039975166,
+  "logp_false": -10.866289161145687,
+  "greedy_first_match": true,
+  "top": "Steve Jobs"
+ },
+ "founder:2": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.3794158032396808,
+  "logp_false": -9.810369431972504,
+  "greedy_first_match": true,
+  "top": "Jeff Bezos"
+ },
+ "founder:3": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.6424517650157213,
+  "logp_false": -9.171281293034554,
+  "greedy_first_match": true,
+  "top": "Mark Zuckerberg"
+ },
+ "founder:4": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.16234527435153723,
+  "logp_false": -16.479492127895355,
+  "greedy_first_match": true,
+  "top": "Elon Musk"
+ },
+ "founder:5": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.8530859388411045,
+  "logp_false": -10.945649862289429,
+  "greedy_first_match": true,
+  "top": "Larry Ellison"
+ },
+ "founder:6": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.30875611770898104,
+  "logp_false": -17.97890671569985,
+  "greedy_first_match": true,
+  "top": "Jack Ma"
+ },
+ "founder:7": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.29786118073388934,
+  "logp_false": -12.339905261993408,
+  "greedy_first_match": true,
+  "top": "Richard Branson"
+ },
+ "founder:8": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.20998748391866684,
+  "logp_false": -20.807841492816806,
+  "greedy_first_match": true,
+  "top": "Sam Walton"
+ },
+ "founder:9": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.453561395406723,
+  "logp_false": -8.048790454864502,
+  "greedy_first_match": false,
+  "top": "Phil Knight"
+ },
+ "founder:10": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.24062457121908665,
+  "logp_false": -9.479279279708862,
+  "greedy_first_match": true,
+  "top": "Reed Hastings"
+ },
+ "founder:11": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.22106811765115708,
+  "logp_false": -9.5070666577667,
+  "greedy_first_match": true,
+  "top": "Jack Dorsey"
+ },
+ "founder:12": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.1679440625011921,
+  "logp_false": -7.960863828659058,
+  "greedy_first_match": true,
+  "top": "Jimmy Wales"
+ },
+ "founder:13": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.1118105424102396,
+  "logp_false": -9.22712854295969,
+  "greedy_first_match": true,
+  "top": "Ted Turner"
+ },
+ "founder:14": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.5939821398351341,
+  "logp_false": -10.810415467451094,
+  "greedy_first_match": true,
+  "top": "Kevin Systrom"
+ },
+ "founder:15": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.9337597843259573,
+  "logp_false": -4.235384702682495,
+  "greedy_first_match": true,
+  "top": "Reid Hoffman"
+ },
+ "founder:16": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.6891262140125036,
+  "logp_false": -20.37445902894251,
+  "greedy_first_match": true,
+  "top": "Amancio Ortega"
+ },
+ "founder:17": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.5385811283485964,
+  "logp_false": -15.317768096923828,
+  "greedy_first_match": true,
+  "top": "Ingvar Kamprad"
+ },
+ "founder:18": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.448046175763011,
+  "logp_false": -20.968356132507324,
+  "greedy_first_match": true,
+  "top": "Daniel Ek"
+ },
+ "founder:19": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.2854326193628367,
+  "logp_false": -17.794623063877225,
+  "greedy_first_match": true,
+  "top": "Travis Kalanick"
+ },
+ "founder:20": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.703134290757589,
+  "logp_false": -15.92662401869893,
+  "greedy_first_match": true,
+  "top": "Brian Chesky"
+ },
+ "founder:21": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.1721714362502098,
+  "logp_false": -12.533915042877197,
+  "greedy_first_match": true,
+  "top": "Larry Page"
+ },
+ "founder:22": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -2.0828927094116807,
+  "logp_false": -12.520665168762207,
+  "greedy_first_match": false,
+  "top": "Akio Morita"
+ },
+ "founder:23": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -2.8023084085434675,
+  "logp_false": -19.097658306360245,
+  "greedy_first_match": true,
+  "top": "Lee Byung-chul"
+ },
+ "inventor:0": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.942730164155364,
+  "logp_false": -22.236988306045532,
+  "greedy_first_match": true,
+  "top": "Alexander Graham Bell"
+ },
+ "inventor:1": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.0174253284931183,
+  "logp_false": -10.247024893760681,
+  "greedy_first_match": true,
+  "top": "Thomas Edison"
+ },
+ "inventor:2": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.9508183845609892,
+  "logp_false": -19.445786382537335,
+  "greedy_first_match": true,
+  "top": "Tim Berners-Lee"
+ },
+ "inventor:3": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.131657611578703,
+  "logp_false": -11.039079546928406,
+  "greedy_first_match": true,
+  "top": "Alfred Nobel"
+ },
+ "inventor:4": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.885100394487381,
+  "logp_false": -21.85601988993585,
+  "greedy_first_match": true,
+  "top": "Johannes Gutenberg"
+ },
+ "inventor:5": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.4855543781304732,
+  "logp_false": -8.969307035207748,
+  "greedy_first_match": true,
+  "top": "Guglielmo Marconi"
+ },
+ "inventor:6": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.4075723588466644,
+  "logp_false": -16.349947929382324,
+  "greedy_first_match": true,
+  "top": "the Wright brothers"
+ },
+ "inventor:7": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.9155731535283849,
+  "logp_false": -20.366709909169003,
+  "greedy_first_match": true,
+  "top": "Jonas Salk"
+ },
+ "inventor:8": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.9866450522094965,
+  "logp_false": -8.548526167869568,
+  "greedy_first_match": false,
+  "top": "James Watt"
+ },
+ "inventor:9": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.640934444963932,
+  "logp_false": -14.869772785925306,
+  "greedy_first_match": true,
+  "top": "Samuel Colt"
+ },
+ "inventor:10": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.45472270622849464,
+  "logp_false": -11.666408061981201,
+  "greedy_first_match": true,
+  "top": "Eli Whitney"
+ },
+ "inventor:11": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.3963975960505195,
+  "logp_false": -6.68300844123587,
+  "greedy_first_match": true,
+  "top": "John Logie Baird"
+ },
+ "inventor:12": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.7086321860551834,
+  "logp_false": -9.405927002429962,
+  "greedy_first_match": true,
+  "top": "Samuel Morse"
+ },
+ "inventor:13": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.7952324375510216,
+  "logp_false": -18.066148979589343,
+  "greedy_first_match": true,
+  "top": "Douglas Engelbart"
+ },
+ "inventor:14": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -4.246693240478635,
+  "logp_false": -15.284774780273438,
+  "greedy_first_match": true,
+  "top": "King Gillette"
+ },
+ "inventor:15": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.1441804748028517,
+  "logp_false": -13.165633201599121,
+  "greedy_first_match": true,
+  "top": "Nikola Tesla"
+ },
+ "inventor:16": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.3187124002724886,
+  "logp_false": -19.02504539489746,
+  "greedy_first_match": true,
+  "top": "Edward Jenner"
+ },
+ "inventor:17": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -2.622383516281843,
+  "logp_false": -9.178457975387573,
+  "greedy_first_match": true,
+  "top": "L\u00e1szl\u00f3 B\u00edr\u00f3"
+ },
+ "inventor:18": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.2975308261811733,
+  "logp_false": -9.128008615225554,
+  "greedy_first_match": true,
+  "top": "Ren\u00e9 Laennec"
+ },
+ "inventor:19": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -0.41417565383017063,
+  "logp_false": -19.00667667388916,
+  "greedy_first_match": true,
+  "top": "Benjamin Franklin"
+ },
+ "inventor:20": {
+  "rank": 0,
+  "n_cands": 21,
+  "logp_true": -1.451738664880395,
+  "logp_false": -18.68862914852798,
+  "greedy_first_match": true,
+  "top": "Dmitri Mendeleev"
+ },
+ "landmark:0": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.7085875272750854,
+  "logp_false": -11.152912139892578,
+  "greedy_first_match": true,
+  "top": "Paris"
+ },
+ "landmark:1": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.1973340511322021,
+  "logp_false": -10.175254821777344,
+  "greedy_first_match": false,
+  "top": "Rome"
+ },
+ "landmark:2": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.4722816944122314,
+  "logp_false": -11.382462501525879,
+  "greedy_first_match": false,
+  "top": "London"
+ },
+ "landmark:3": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.9098839983344078,
+  "logp_false": -16.560818143188953,
+  "greedy_first_match": true,
+  "top": "New York"
+ },
+ "landmark:4": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.7913283780217171,
+  "logp_false": -13.660311698913574,
+  "greedy_first_match": true,
+  "top": "San Francisco"
+ },
+ "landmark:5": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.0985251665115356,
+  "logp_false": -12.471261024475098,
+  "greedy_first_match": false,
+  "top": "Berlin"
+ },
+ "landmark:6": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.4013473987579346,
+  "logp_false": -9.684844881296158,
+  "greedy_first_match": false,
+  "top": "Barcelona"
+ },
+ "landmark:7": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.3404767513275146,
+  "logp_false": -8.82624626159668,
+  "greedy_first_match": false,
+  "top": "Moscow"
+ },
+ "landmark:8": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.1012310981750488,
+  "logp_false": -11.528743267059326,
+  "greedy_first_match": false,
+  "top": "Athens"
+ },
+ "landmark:9": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.2940459251403809,
+  "logp_false": -13.536394119262695,
+  "greedy_first_match": false,
+  "top": "Beijing"
+ },
+ "landmark:10": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.5111579895019531,
+  "logp_false": -12.30948257446289,
+  "greedy_first_match": true,
+  "top": "Seattle"
+ },
+ "landmark:11": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.4884636402130127,
+  "logp_false": -11.855096578598022,
+  "greedy_first_match": true,
+  "top": "Istanbul"
+ },
+ "landmark:12": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.7855631650163559,
+  "logp_false": -13.699645042419434,
+  "greedy_first_match": true,
+  "top": "Agra"
+ },
+ "landmark:13": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.2138292491436005,
+  "logp_false": -10.181878089904785,
+  "greedy_first_match": false,
+  "top": "Rio de Janeiro"
+ },
+ "landmark:14": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.7865006327629089,
+  "logp_false": -15.79415287449956,
+  "greedy_first_match": true,
+  "top": "Dubai"
+ },
+ "landmark:15": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.8077019369229674,
+  "logp_false": -12.291810989379883,
+  "greedy_first_match": true,
+  "top": "Kuala Lumpur"
+ },
+ "landmark:16": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.8914098739624023,
+  "logp_false": -13.889529645442963,
+  "greedy_first_match": true,
+  "top": "Madrid"
+ },
+ "landmark:17": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.35470035672187805,
+  "logp_false": -12.388110160827637,
+  "greedy_first_match": true,
+  "top": "Amsterdam"
+ },
+ "landmark:18": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.261631727218628,
+  "logp_false": -10.860455513000488,
+  "greedy_first_match": false,
+  "top": "Prague"
+ },
+ "landmark:19": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.8097794856876135,
+  "logp_false": -13.302803039550781,
+  "greedy_first_match": true,
+  "top": "St. Louis"
+ },
+ "landmark:20": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.7073285952210426,
+  "logp_false": -11.137669563293457,
+  "greedy_first_match": true,
+  "top": "San Antonio"
+ },
+ "landmark:21": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.9953962564468384,
+  "logp_false": -11.252102851867676,
+  "greedy_first_match": false,
+  "top": "Florence"
+ },
+ "landmark:22": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -0.6363955736160278,
+  "logp_false": -11.605172157287598,
+  "greedy_first_match": true,
+  "top": "Toronto"
+ },
+ "landmark:23": {
+  "rank": 0,
+  "n_cands": 24,
+  "logp_true": -1.5069938898086548,
+  "logp_false": -12.515695571899414,
+  "greedy_first_match": false,
+  "top": "Jerusalem"
+ },
+ "currency:0": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -0.7414029836654663,
+  "logp_false": -11.768979728221893,
+  "greedy_first_match": true,
+  "top": "yen"
+ },
+ "currency:1": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -0.47700607776641846,
+  "logp_false": -16.549720287322998,
+  "greedy_first_match": true,
+  "top": "pound"
+ },
+ "currency:2": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.3336900472640991,
+  "logp_false": -12.10343353357166,
+  "greedy_first_match": false,
+  "top": "dollar"
+ },
+ "currency:3": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -2.495900030247867,
+  "logp_false": -12.702716007828712,
+  "greedy_first_match": false,
+  "top": "rupee"
+ },
+ "currency:4": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.8439498767256737,
+  "logp_false": -9.543442726135254,
+  "greedy_first_match": false,
+  "top": "ruble"
+ },
+ "currency:5": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -2.0292458534240723,
+  "logp_false": -11.873383522033691,
+  "greedy_first_match": false,
+  "top": "yuan"
+ },
+ "currency:6": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.147070050239563,
+  "logp_false": -14.721827864646912,
+  "greedy_first_match": true,
+  "top": "peso"
+ },
+ "currency:7": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.4889334440231323,
+  "logp_false": -13.245434187352657,
+  "greedy_first_match": false,
+  "top": "real"
+ },
+ "currency:8": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.5823111534118652,
+  "logp_false": -9.211652755737305,
+  "greedy_first_match": false,
+  "top": "rand"
+ },
+ "currency:9": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -3.787367343902588,
+  "logp_false": -17.779263228178024,
+  "greedy_first_match": false,
+  "top": "franc"
+ },
+ "currency:10": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.6736748218536377,
+  "logp_false": -8.498934745788574,
+  "greedy_first_match": false,
+  "top": "won"
+ },
+ "currency:11": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -2.274599237833172,
+  "logp_false": -11.256622314453125,
+  "greedy_first_match": false,
+  "top": "zloty"
+ },
+ "currency:12": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -4.051220417022705,
+  "logp_false": -9.966530799865723,
+  "greedy_first_match": false,
+  "top": "lira"
+ },
+ "currency:13": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.5622329126053955,
+  "logp_false": -9.705401420593262,
+  "greedy_first_match": false,
+  "top": "baht"
+ },
+ "currency:14": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.8820186406373978,
+  "logp_false": -9.560640335083008,
+  "greedy_first_match": false,
+  "top": "krona"
+ },
+ "currency:15": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -2.1227987334132195,
+  "logp_false": -10.49174976348877,
+  "greedy_first_match": false,
+  "top": "shekel"
+ },
+ "currency:16": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.5924551486968994,
+  "logp_false": -12.140325546264648,
+  "greedy_first_match": false,
+  "top": "dong"
+ },
+ "currency:17": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.7382382154464722,
+  "logp_false": -7.411551475524902,
+  "greedy_first_match": false,
+  "top": "rupiah"
+ },
+ "currency:18": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.8968852758407593,
+  "logp_false": -8.8120003528893,
+  "greedy_first_match": false,
+  "top": "forint"
+ },
+ "currency:19": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.5311398761114106,
+  "logp_false": -9.390703201293945,
+  "greedy_first_match": false,
+  "top": "naira"
+ },
+ "currency:20": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.8439404726959765,
+  "logp_false": -14.882240295410156,
+  "greedy_first_match": false,
+  "top": "riyal"
+ },
+ "currency:21": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -1.9206168465316296,
+  "logp_false": -9.5625,
+  "greedy_first_match": false,
+  "top": "ringgit"
+ },
+ "currency:22": {
+  "rank": 0,
+  "n_cands": 23,
+  "logp_true": -0.3578539490699768,
+  "logp_false": -13.94164278358221,
+  "greedy_first_match": true,
+  "top": "euro"
+ },
+ "continent:0": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.7371618747711182,
+  "logp_false": -12.210861206054688,
+  "greedy_first_match": false,
+  "top": "Africa"
+ },
+ "continent:1": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.3620022535324097,
+  "logp_false": -8.030941009521484,
+  "greedy_first_match": false,
+  "top": "Africa"
+ },
+ "continent:2": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.199944496154785,
+  "logp_false": -8.144621849060059,
+  "greedy_first_match": false,
+  "top": "Africa"
+ },
+ "continent:3": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.4507015943527222,
+  "logp_false": -11.927864074707031,
+  "greedy_first_match": false,
+  "top": "Africa"
+ },
+ "continent:4": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.2453877693042159,
+  "logp_false": -7.469986438751221,
+  "greedy_first_match": true,
+  "top": "South America"
+ },
+ "continent:5": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.4340907149016857,
+  "logp_false": -8.39339828491211,
+  "greedy_first_match": true,
+  "top": "South America"
+ },
+ "continent:6": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.3177801528945565,
+  "logp_false": -8.411151885986328,
+  "greedy_first_match": true,
+  "top": "South America"
+ },
+ "continent:7": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.3421833226457238,
+  "logp_false": -9.311417579650879,
+  "greedy_first_match": true,
+  "top": "South America"
+ },
+ "continent:8": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.9996328353881836,
+  "logp_false": -6.569809913635254,
+  "greedy_first_match": false,
+  "top": "Asia"
+ },
+ "continent:9": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.7315895557403564,
+  "logp_false": -8.56253719329834,
+  "greedy_first_match": false,
+  "top": "Asia"
+ },
+ "continent:10": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.3159458637237549,
+  "logp_false": -9.130928504746407,
+  "greedy_first_match": true,
+  "top": "Asia"
+ },
+ "continent:11": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.9395885467529297,
+  "logp_false": -9.822053849697113,
+  "greedy_first_match": false,
+  "top": "Asia"
+ },
+ "continent:12": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.967975616455078,
+  "logp_false": -8.10483169555664,
+  "greedy_first_match": false,
+  "top": "Asia"
+ },
+ "continent:13": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.613916039466858,
+  "logp_false": -8.744933263398707,
+  "greedy_first_match": false,
+  "top": "Europe"
+ },
+ "continent:14": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.4194138050079346,
+  "logp_false": -5.886121451854706,
+  "greedy_first_match": false,
+  "top": "Europe"
+ },
+ "continent:15": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.067570447921753,
+  "logp_false": -2.9663256406784058,
+  "greedy_first_match": true,
+  "top": "Europe"
+ },
+ "continent:16": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.5143394470214844,
+  "logp_false": -8.026629447937012,
+  "greedy_first_match": false,
+  "top": "Europe"
+ },
+ "continent:17": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.2617771625518799,
+  "logp_false": -7.2312774658203125,
+  "greedy_first_match": true,
+  "top": "Europe"
+ },
+ "continent:18": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.5783615382388234,
+  "logp_false": -7.218931198120117,
+  "greedy_first_match": true,
+  "top": "North America"
+ },
+ "continent:19": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.9431804213672876,
+  "logp_false": -6.7335100173950195,
+  "greedy_first_match": true,
+  "top": "North America"
+ },
+ "continent:20": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.1972932528005913,
+  "logp_false": -8.76882554590702,
+  "greedy_first_match": false,
+  "top": "Oceania"
+ },
+ "continent:21": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.641123729525134,
+  "logp_false": -9.514604568481445,
+  "greedy_first_match": false,
+  "top": "Oceania"
+ },
+ "element:0": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.27336999773979187,
+  "logp_false": -11.738859176635742,
+  "greedy_first_match": true,
+  "top": "Au"
+ },
+ "element:1": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6022520065307617,
+  "logp_false": -5.605713844299316,
+  "greedy_first_match": true,
+  "top": "Ag"
+ },
+ "element:2": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.41232073307037354,
+  "logp_false": -9.913607597351074,
+  "greedy_first_match": true,
+  "top": "Fe"
+ },
+ "element:3": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6321309208869934,
+  "logp_false": -8.483439445495605,
+  "greedy_first_match": true,
+  "top": "Na"
+ },
+ "element:4": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.5725143551826477,
+  "logp_false": -11.315385818481445,
+  "greedy_first_match": true,
+  "top": "K"
+ },
+ "element:5": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.42472490668296814,
+  "logp_false": -8.369917869567871,
+  "greedy_first_match": true,
+  "top": "Pb"
+ },
+ "element:6": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.5608474016189575,
+  "logp_false": -10.547076225280762,
+  "greedy_first_match": true,
+  "top": "Cu"
+ },
+ "element:7": {
+  "rank": 1,
+  "n_cands": 25,
+  "logp_true": -0.5400974694639444,
+  "logp_false": -9.323217391967773,
+  "greedy_first_match": true,
+  "top": "H"
+ },
+ "element:8": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.9424173831939697,
+  "logp_false": -11.90854263305664,
+  "greedy_first_match": true,
+  "top": "Sn"
+ },
+ "element:9": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.7347123622894287,
+  "logp_false": -9.367120742797852,
+  "greedy_first_match": true,
+  "top": "O"
+ },
+ "element:10": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.7124539017677307,
+  "logp_false": -12.121688842773438,
+  "greedy_first_match": true,
+  "top": "H"
+ },
+ "element:11": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.653224527835846,
+  "logp_false": -8.070905685424805,
+  "greedy_first_match": true,
+  "top": "C"
+ },
+ "element:12": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.7858031988143921,
+  "logp_false": -10.280192375183105,
+  "greedy_first_match": true,
+  "top": "N"
+ },
+ "element:13": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.5152958631515503,
+  "logp_false": -11.997461318969727,
+  "greedy_first_match": true,
+  "top": "He"
+ },
+ "element:14": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.614531934261322,
+  "logp_false": -10.965174674987793,
+  "greedy_first_match": true,
+  "top": "Ca"
+ },
+ "element:15": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6974626779556274,
+  "logp_false": -11.067182540893555,
+  "greedy_first_match": true,
+  "top": "Zn"
+ },
+ "element:16": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.8663589954376221,
+  "logp_false": -10.751177787780762,
+  "greedy_first_match": true,
+  "top": "S"
+ },
+ "element:17": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.5909333825111389,
+  "logp_false": -10.998190879821777,
+  "greedy_first_match": true,
+  "top": "Cl"
+ },
+ "element:18": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.622041642665863,
+  "logp_false": -11.073707580566406,
+  "greedy_first_match": true,
+  "top": "Ne"
+ },
+ "element:19": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.7547696232795715,
+  "logp_false": -10.33470344543457,
+  "greedy_first_match": true,
+  "top": "U"
+ },
+ "element:20": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.567028820514679,
+  "logp_false": -13.061874389648438,
+  "greedy_first_match": true,
+  "top": "Mg"
+ },
+ "element:21": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6422981023788452,
+  "logp_false": -10.406009256839752,
+  "greedy_first_match": true,
+  "top": "Al"
+ },
+ "element:22": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6471359729766846,
+  "logp_false": -11.934245109558105,
+  "greedy_first_match": true,
+  "top": "W"
+ },
+ "element:23": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6013712286949158,
+  "logp_false": -9.391424179077148,
+  "greedy_first_match": true,
+  "top": "Pt"
+ },
+ "element:24": {
+  "rank": 0,
+  "n_cands": 25,
+  "logp_true": -0.6458019018173218,
+  "logp_false": -10.710477828979492,
+  "greedy_first_match": true,
+  "top": "Ni"
+ },
+ "occupation:0": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.0407850742340088,
+  "logp_false": -9.27873706817627,
+  "greedy_first_match": true,
+  "top": "physicist"
+ },
+ "occupation:1": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -2.44406795501709,
+  "logp_false": -10.418465614318848,
+  "greedy_first_match": false,
+  "top": "physicist"
+ },
+ "occupation:2": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -0.8371362686157227,
+  "logp_false": -11.660064697265625,
+  "greedy_first_match": true,
+  "top": "physicist"
+ },
+ "occupation:3": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -0.8206251859664917,
+  "logp_false": -11.44581127166748,
+  "greedy_first_match": true,
+  "top": "physicist"
+ },
+ "occupation:4": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.6983695030212402,
+  "logp_false": -10.394002914428711,
+  "greedy_first_match": false,
+  "top": "painter"
+ },
+ "occupation:5": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.5645607709884644,
+  "logp_false": -11.831759452819824,
+  "greedy_first_match": false,
+  "top": "painter"
+ },
+ "occupation:6": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -2.097421884536743,
+  "logp_false": -8.429813385009766,
+  "greedy_first_match": false,
+  "top": "painter"
+ },
+ "occupation:7": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.481067180633545,
+  "logp_false": -9.631202697753906,
+  "greedy_first_match": false,
+  "top": "painter"
+ },
+ "occupation:8": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -2.612632989883423,
+  "logp_false": -7.507946491241455,
+  "greedy_first_match": false,
+  "top": "painter"
+ },
+ "occupation:9": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.2059433460235596,
+  "logp_false": -9.203091621398926,
+  "greedy_first_match": false,
+  "top": "composer"
+ },
+ "occupation:10": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -0.8709069490432739,
+  "logp_false": -8.440649032592773,
+  "greedy_first_match": true,
+  "top": "composer"
+ },
+ "occupation:11": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.2413766384124756,
+  "logp_false": -9.714500427246094,
+  "greedy_first_match": false,
+  "top": "composer"
+ },
+ "occupation:12": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.1269268989562988,
+  "logp_false": -8.959556579589844,
+  "greedy_first_match": false,
+  "top": "composer"
+ },
+ "occupation:13": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.678696870803833,
+  "logp_false": -11.167405128479004,
+  "greedy_first_match": false,
+  "top": "composer"
+ },
+ "occupation:14": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.237743854522705,
+  "logp_false": -10.415960311889648,
+  "greedy_first_match": false,
+  "top": "philosopher"
+ },
+ "occupation:15": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.576585054397583,
+  "logp_false": -6.983678817749023,
+  "greedy_first_match": false,
+  "top": "philosopher"
+ },
+ "occupation:16": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.0449920892715454,
+  "logp_false": -6.687266826629639,
+  "greedy_first_match": false,
+  "top": "philosopher"
+ },
+ "occupation:17": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.4914860725402832,
+  "logp_false": -4.99354887008667,
+  "greedy_first_match": false,
+  "top": "philosopher"
+ },
+ "occupation:18": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.4476704597473145,
+  "logp_false": -10.042901992797852,
+  "greedy_first_match": false,
+  "top": "philosopher"
+ },
+ "occupation:19": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.8724238872528076,
+  "logp_false": -9.563207626342773,
+  "greedy_first_match": false,
+  "top": "writer"
+ },
+ "occupation:20": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.2554214000701904,
+  "logp_false": -9.256216049194336,
+  "greedy_first_match": true,
+  "top": "writer"
+ },
+ "occupation:21": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.5612704753875732,
+  "logp_false": -10.478716850280762,
+  "greedy_first_match": false,
+  "top": "writer"
+ },
+ "occupation:22": {
+  "rank": 0,
+  "n_cands": 5,
+  "logp_true": -1.671069622039795,
+  "logp_false": -10.154390335083008,
+  "greedy_first_match": false,
+  "top": "writer"
+ },
+ "sport:0": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.23142823576927185,
+  "logp_false": -6.758978843688965,
+  "greedy_first_match": true,
+  "top": "basketball"
+ },
+ "sport:1": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.4077927768230438,
+  "logp_false": -6.7391676902771,
+  "greedy_first_match": true,
+  "top": "basketball"
+ },
+ "sport:2": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.43610838055610657,
+  "logp_false": -10.393412590026855,
+  "greedy_first_match": true,
+  "top": "basketball"
+ },
+ "sport:3": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.428374320268631,
+  "logp_false": -7.194131851196289,
+  "greedy_first_match": true,
+  "top": "tennis"
+ },
+ "sport:4": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.43705809116363525,
+  "logp_false": -6.1786417961120605,
+  "greedy_first_match": true,
+  "top": "tennis"
+ },
+ "sport:5": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.35323548316955566,
+  "logp_false": -10.17561149597168,
+  "greedy_first_match": true,
+  "top": "tennis"
+ },
+ "sport:6": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.4192212224006653,
+  "logp_false": -7.6448493003845215,
+  "greedy_first_match": true,
+  "top": "tennis"
+ },
+ "sport:7": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.549361228942871,
+  "logp_false": -8.068021774291992,
+  "greedy_first_match": false,
+  "top": "golf"
+ },
+ "sport:8": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.4420385360717773,
+  "logp_false": -8.585434913635254,
+  "greedy_first_match": false,
+  "top": "golf"
+ },
+ "sport:9": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.400430679321289,
+  "logp_false": -5.335702896118164,
+  "greedy_first_match": false,
+  "top": "golf"
+ },
+ "sport:10": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.6663469076156616,
+  "logp_false": -10.651023864746094,
+  "greedy_first_match": true,
+  "top": "hockey"
+ },
+ "sport:11": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -0.8752243518829346,
+  "logp_false": -6.927495002746582,
+  "greedy_first_match": true,
+  "top": "hockey"
+ },
+ "sport:12": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.0108578205108643,
+  "logp_false": -8.845337867736816,
+  "greedy_first_match": true,
+  "top": "baseball"
+ },
+ "sport:13": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.2372421026229858,
+  "logp_false": -6.436755657196045,
+  "greedy_first_match": true,
+  "top": "baseball"
+ },
+ "sport:14": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.8805668354034424,
+  "logp_false": -8.760883331298828,
+  "greedy_first_match": false,
+  "top": "baseball"
+ },
+ "sport:15": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -1.668212890625,
+  "logp_false": -6.564659118652344,
+  "greedy_first_match": false,
+  "top": "soccer"
+ },
+ "sport:16": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.2648513317108154,
+  "logp_false": -8.517851829528809,
+  "greedy_first_match": false,
+  "top": "soccer"
+ },
+ "sport:17": {
+  "rank": 0,
+  "n_cands": 6,
+  "logp_true": -2.0073189735412598,
+  "logp_false": -6.629465579986572,
+  "greedy_first_match": false,
+  "top": "soccer"
+ }
+}

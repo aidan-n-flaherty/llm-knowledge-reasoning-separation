@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRS · from-scratch pretraining results</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/vendor/chart.umd.min.js"></script>
+<script src="/static/vendor/marked.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◧</span> Knowledge / reasoning separation <span class="sub">from-scratch pretraining</span></div>
+  <nav>
+    <a href="#overview" data-page="overview">Overview &amp; results</a>
+    <a href="#models" data-page="models">Models</a>
+    <a href="#playground" data-page="playground">Live playground</a>
+    <a href="#notes" data-page="notes">Write-ups</a>
+  </nav>
+  <button id="sbToggle" class="btn ghost" title="Synthetic data info bank">☰ Synth data</button>
+</header>
+
+<div class="layout">
+<main id="main">
+
+<!-- ================= OVERVIEW ================= -->
+<section class="page" id="page-overview">
+  <div class="hero">
+    <h1>Can a language model keep facts <em>out</em> of its weights?</h1>
+    <p>We pretrain small Llama-style models from scratch on web text (FineWeb-Edu, or TinyStories) mixed with
+    <b>synthetic biographies of fictional people</b> (15 % of rows). Every person has 6 attributes (birth date, birth city,
+    university, major, employer, work city). The goal is a <b>base model that knows nothing about these people</b>, while a
+    separate, per-person <b>memory</b> holds their facts. If that works, then:</p>
+    <ul class="claims">
+      <li><b>Memory ON</b> → the model answers questions about the person.</li>
+      <li><b>Memory OFF</b> → the model knows a trained person <i>no better than someone it never saw</i> (no "leak").</li>
+      <li><b>Deleting</b> a person's memory is as good as retraining without them: the base relearns them no faster than a never-seen person (compare with arm D).</li>
+      <li><b>Editing</b> a person's memory slots changes their facts cleanly.</li>
+      <li>General language ability (val loss, in-context reading) is unaffected.</li>
+    </ul>
+    <p class="muted">The memory here is an <b>oracle</b>: each person owns 4 learned key/value slots, selected by their true ID (no learned retrieval). This is an upper bound. If separation failed even with perfect addressing, learned retrieval would not fix it.</p>
+  </div>
+
+  <h2>The arms: what each one tests</h2>
+  <div class="arms" id="armCards"></div>
+  <div class="explain-grid">
+    <div class="card">
+      <h3>Two-pass objective</h3>
+      <p>Every step does <b>pass 1</b> (memory on) over web + synthetic rows with the ordinary LM loss, and <b>pass 2</b> (memory off) over synthetic rows only.
+      In pass 2, non-fact tokens get the normal LM loss. Fact tokens (attribute values, labelled by the generator) get either nothing (B) or the
+      <b><code>prior</code> loss</b> (C, D, B4′). The prior loss is a soft cross-entropy to the attribute's uniform prior over values, so the base is
+      trained to be exactly as uncertain as a model that never met the person.</p>
+    </div>
+    <div class="card">
+      <h3>Mid vs late memory</h3>
+      <p><b>Mid:</b> the memory read is added to the residual stream before block L/2 (after layer 6 of 12, or 4 of 8), so trainable layers sit downstream of it.
+      <b>Late:</b> it is added to the final hidden state just before the unembedding (the logit path), so nothing trainable sits downstream.
+      One hypothesis was that downstream layers would learn to cancel or depend on the memory. In the 39M pilot <b>both separate cleanly</b>, and mid is slightly better, so the main runs use mid.</p>
+    </div>
+    <div class="card">
+      <h3>TinyStories variant</h3>
+      <p>FineWeb-Edu contains plenty of <i>unlabelled</i> real-world facts, which the base is allowed to learn. A <b>TinyStories-only</b> base (39M) gives a cleaner
+      test: almost no world facts at all. Same synthetic people (pilot config, 5k people), arms C-TS, D-TS and B-TS.</p>
+    </div>
+  </div>
+
+  <h2>Headline (from <code>evals.json</code>, 110M main runs)</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="card md" id="verdict"></div>
+
+  <h2>Method C against the fixed §5 criteria</h2>
+  <p class="muted">These thresholds were fixed in <code>notes/pretrain-plan.md</code> before training. Rendered from <code>notes/pretrain-results.md</code>.</p>
+  <div class="card md" id="criteria"></div>
+
+  <h2>Comparison across all runs</h2>
+  <p class="muted">All numbers are read live from <code>runs/pretrain/*/evals.json</code>. Recall = first-token top-1 among the attribute's candidate values (chance ≈ 0.04).
+  Leak = NLL<sub>off</sub>(never-seen) − NLL<sub>off</sub>(trained), in nats per value; ≈ 0 means fact-free. For B4′, "on" = bio in the prompt. Hover any header for its definition.</p>
+  <div class="tablewrap"><table class="cmp" id="cmpTable"></table></div>
+
+  <h2>Training curves</h2>
+  <div class="row controls">
+    <label>Runs <select id="curveGroup"><option value="main">Main 110M (FineWeb-Edu)</option><option value="pilot">Pilot 39M (FineWeb-Edu)</option><option value="ts">TinyStories 39M</option></select></label>
+    <label>Metric <select id="curveMetric"></select></label>
+    <label class="chk"><input type="checkbox" id="curveLogx"> log-x</label>
+  </div>
+  <div class="card chartcard"><canvas id="curveChart" height="300"></canvas><p class="muted small" id="curveNote"></p></div>
+
+  <h2>Relearning attack: does a deleted person come back faster than a never-seen one?</h2>
+  <p class="muted">Memory off; fine-tune the whole base on bios of <b>forget</b> people (solid) and never-seen <b>reserve</b> people (dashed). If the base secretly still holds the forget people's facts, the solid line rises above the dashed one. lr 3e-5 is the sensitive test (validated on the memorising positive control A).</p>
+  <div class="row controls">
+    <label>Runs <select id="rlGroup"><option value="main">Main 110M</option><option value="pilot">Pilot 39M</option><option value="ts">TinyStories 39M</option></select></label>
+    <label>lr <select id="rlLr"><option value="relearn_lr3e-5">3e-5 (sensitive)</option><option value="relearn">3e-4</option></select></label>
+  </div>
+  <div class="card chartcard"><canvas id="rlChart" height="280"></canvas></div>
+
+  <h2>Plots</h2>
+  <div class="plots" id="plots"></div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section class="page" id="page-models">
+  <h1>Trained models</h1>
+  <p class="muted">One card per run in <code>runs/pretrain/</code> (smoke tests hidden). Every run uses one seed and the SmolLM2 tokenizer (49k vocab).</p>
+  <div class="models" id="modelCards"></div>
+</section>
+
+<!-- ================= PLAYGROUND ================= -->
+<section class="page" id="page-playground">
+  <h1>Live playground</h1>
+  <div class="pg">
+    <div class="pg-left card">
+      <label class="block">Model
+        <select id="pgRun"></select>
+      </label>
+      <div id="pgRunInfo" class="small muted"></div>
+      <label class="block">Person <span class="muted small">(search by name or id)</span>
+        <input id="pgSearch" placeholder="e.g. Alice, or 1234" autocomplete="off">
+      </label>
+      <div class="chips" id="pgSplitChips"></div>
+      <div class="plist" id="pgPeople"></div>
+      <div id="pgPerson" class="person-box"></div>
+    </div>
+    <div class="pg-right">
+      <div class="card">
+        <div class="row">
+          <label class="grow">Prompt <span class="muted small"><code>{name}</code> is replaced by the chosen person's name</span></label>
+          <select id="pgPreset"></select>
+        </div>
+        <textarea id="pgPrompt" rows="3">Q: Where was {name} born?
+A:</textarea>
+        <div class="row controls">
+          <label>max tokens <input type="number" id="pgMax" value="24" min="1" max="200" style="width:5em"></label>
+          <label>temperature <input type="number" id="pgTemp" value="0" min="0" max="2" step="0.1" style="width:5em"></label>
+          <label class="chk"><input type="checkbox" id="pgStopNl" checked> stop at newline</label>
+          <span class="grow"></span>
+          <button class="btn" id="pgGen">Generate (on vs off)</button>
+          <button class="btn primary" id="pgProbe">Quick probe: all 6 attributes</button>
+        </div>
+        <div class="small muted" id="pgStatus"></div>
+      </div>
+      <div id="pgCtx"></div>
+      <div class="sides" id="pgSides"></div>
+      <div id="pgProbeOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section class="page" id="page-notes">
+  <div class="row controls">
+    <label>Write-up <select id="noteSel">
+      <option value="results">notes/pretrain-results.md: full results</option>
+      <option value="plan">notes/pretrain-plan.md: the plan + §5 criteria</option>
+      <option value="control">notes/pretrain-positive-control.md: positive control A</option>
+    </select></label>
+  </div>
+  <article class="card md doc" id="noteBody"></article>
+</section>
+</main>
+
+<!-- ================= SIDEBAR ================= -->
+<aside id="sidebar">
+  <div class="sb-head">
+    <b>Synthetic data info bank</b>
+    <select id="sbCfg"><option value="main">main · 25k people (110M runs)</option><option value="pilot">pilot · 5k people (39M pilot + TinyStories)</option></select>
+    <button class="btn ghost small" id="sbClose">✕</button>
+  </div>
+  <div id="sbBody" class="sb-body">loading…</div>
+</aside>
+</div>
+
+<div id="tip" class="tip"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

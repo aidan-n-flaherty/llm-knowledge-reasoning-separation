@@ -1,0 +1,25 @@
+Qwen3.5-2B-Base obj L2: same-target 0.693 (close 0.591) lp+pmi-matched 0.569 resid(lp,pmi,prior) 0.533 wrong 0.543 big-wrong 0.534
+Qwen3.5-2B-Base obj L4: same-target 0.773 (close 0.659) lp+pmi-matched 0.619 resid(lp,pmi,prior) 0.584 wrong 0.420 big-wrong 0.409
+Qwen3.5-2B-Base obj L6: same-target 0.827 (close 0.726) lp+pmi-matched 0.660 resid(lp,pmi,prior) 0.614 wrong 0.473 big-wrong 0.438
+Qwen3.5-2B-Base obj L8: same-target 0.844 (close 0.721) lp+pmi-matched 0.674 resid(lp,pmi,prior) 0.626 wrong 0.524 big-wrong 0.476
+Qwen3.5-2B-Base obj L10: same-target 0.854 (close 0.749) lp+pmi-matched 0.704 resid(lp,pmi,prior) 0.629 wrong 0.524 big-wrong 0.476
+Qwen3.5-2B-Base obj L12: same-target 0.840 (close 0.737) lp+pmi-matched 0.676 resid(lp,pmi,prior) 0.619 wrong 0.507 big-wrong 0.466
+Qwen3.5-2B-Base obj L14: same-target 0.842 (close 0.745) lp+pmi-matched 0.703 resid(lp,pmi,prior) 0.631 wrong 0.541 big-wrong 0.510
+Qwen3.5-2B-Base obj L16: same-target 0.853 (close 0.750) lp+pmi-matched 0.666 resid(lp,pmi,prior) 0.612 wrong 0.569 big-wrong 0.510
+Qwen3.5-2B-Base obj L18: same-target 0.826 (close 0.724) lp+pmi-matched 0.621 resid(lp,pmi,prior) 0.596 wrong 0.574 big-wrong 0.519
+Qwen3.5-2B-Base obj L20: same-target 0.814 (close 0.728) lp+pmi-matched 0.605 resid(lp,pmi,prior) 0.573 wrong 0.529 big-wrong 0.505
+Qwen3.5-2B-Base obj L22: same-target 0.788 (close 0.706) lp+pmi-matched 0.613 resid(lp,pmi,prior) 0.583 wrong 0.510 big-wrong 0.486
+Qwen3.5-2B-Base obj L24: same-target 0.785 (close 0.692) lp+pmi-matched 0.577 resid(lp,pmi,prior) 0.566 wrong 0.527 big-wrong 0.505
+Qwen3.5-2B-Base end L2: same-target 0.603 (close 0.599) lp+pmi-matched 0.565 resid(lp,pmi,prior) 0.517 wrong 0.443 big-wrong 0.413
+Qwen3.5-2B-Base end L4: same-target 0.614 (close 0.570) lp+pmi-matched 0.563 resid(lp,pmi,prior) 0.517 wrong 0.415 big-wrong 0.389
+Qwen3.5-2B-Base end L6: same-target 0.763 (close 0.668) lp+pmi-matched 0.624 resid(lp,pmi,prior) 0.582 wrong 0.501 big-wrong 0.438
+Qwen3.5-2B-Base end L8: same-target 0.786 (close 0.648) lp+pmi-matched 0.633 resid(lp,pmi,prior) 0.589 wrong 0.493 big-wrong 0.423
+Qwen3.5-2B-Base end L10: same-target 0.801 (close 0.654) lp+pmi-matched 0.653 resid(lp,pmi,prior) 0.604 wrong 0.507 big-wrong 0.466
+Qwen3.5-2B-Base end L12: same-target 0.802 (close 0.668) lp+pmi-matched 0.650 resid(lp,pmi,prior) 0.605 wrong 0.448 big-wrong 0.413
+Qwen3.5-2B-Base end L14: same-target 0.816 (close 0.696) lp+pmi-matched 0.673 resid(lp,pmi,prior) 0.609 wrong 0.457 big-wrong 0.385
+Qwen3.5-2B-Base end L16: same-target 0.817 (close 0.728) lp+pmi-matched 0.648 resid(lp,pmi,prior) 0.606 wrong 0.479 big-wrong 0.433
+Qwen3.5-2B-Base end L18: same-target 0.818 (close 0.725) lp+pmi-matched 0.656 resid(lp,pmi,prior) 0.603 wrong 0.538 big-wrong 0.495
+Qwen3.5-2B-Base end L20: same-target 0.794 (close 0.699) lp+pmi-matched 0.650 resid(lp,pmi,prior) 0.608 wrong 0.493 big-wrong 0.413
+Qwen3.5-2B-Base end L22: same-target 0.786 (close 0.705) lp+pmi-matched 0.667 resid(lp,pmi,prior) 0.610 wrong 0.543 big-wrong 0.481
+Qwen3.5-2B-Base end L24: same-target 0.787 (close 0.700) lp+pmi-matched 0.634 resid(lp,pmi,prior) 0.600 wrong 0.546 big-wrong 0.466
+{'auc_logp': 0.7867481198686986, 'auc_pmi': 0.8106878414667577, 'auc_prior': 0.5076077481031741, 'pmi_margin_wrong_frac': 0.4341736694677871, 'n_same_target_pairs': 28858, 'n_same_target_close': 2338, 'n_lp_pmi_matched': 1025, 'n_big_wrong': 208}

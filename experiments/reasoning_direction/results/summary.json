@@ -1,0 +1,503 @@
+{
+ "Qwen3.5-0.8B-Base": {
+  "fact_best_layer": 8,
+  "domains": {
+   "fact": {
+    "model_pair_acc": 0.9772727272727273,
+    "best_layer": 10,
+    "probe_lr_acc": 0.9303337329786118,
+    "probe_dom_acc": 0.9041691462176639,
+    "shuffled": 0.4461312440928344,
+    "auc_logp_only": 0.9772870752984388,
+    "auc_after_logp": 0.622116046831956,
+    "fact_dir_to_dom_auc": 0.9826461196723588,
+    "dom_dir_to_fact_auc_max": 0.9869961590078208,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.884874701499939,
+    "split_half": 0.884874701499939,
+    "known_entity_proj": [
+     1.0,
+     0.12822236120700836
+    ]
+   },
+   "common": {
+    "model_pair_acc": 0.8666666666666667,
+    "best_layer": 14,
+    "probe_lr_acc": 0.8,
+    "probe_dom_acc": 0.7666666666666667,
+    "shuffled": 0.4833333333333333,
+    "auc_logp_only": 0.7433333333333334,
+    "auc_after_logp": 0.7822222222222223,
+    "fact_dir_to_dom_auc": 0.6977777777777777,
+    "dom_dir_to_fact_auc_max": 0.9816488751147843,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.443956196308136,
+    "split_half": 0.4120887517929077,
+    "known_entity_proj": [
+     0.780238151550293,
+     0.09533117711544037
+    ]
+   },
+   "taxonomy": {
+    "model_pair_acc": 1.0,
+    "best_layer": 5,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 0.9375,
+    "shuffled": 0.3875,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.431875,
+    "fact_dir_to_dom_auc": 0.998125,
+    "dom_dir_to_fact_auc_max": 0.978219696969697,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.6609349250793457,
+    "split_half": 0.6574273109436035,
+    "known_entity_proj": [
+     0.8347755670547485,
+     0.1111186072230339
+    ]
+   },
+   "defin": {
+    "model_pair_acc": 0.71875,
+    "best_layer": 8,
+    "probe_lr_acc": 0.7625,
+    "probe_dom_acc": 0.71875,
+    "shuffled": 0.55625,
+    "auc_logp_only": 0.72607421875,
+    "auc_after_logp": 0.53759765625,
+    "fact_dir_to_dom_auc": 0.830810546875,
+    "dom_dir_to_fact_auc_max": 0.9822801882460973,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.5174342393875122,
+    "split_half": 0.4062940776348114,
+    "known_entity_proj": [
+     0.6494224071502686,
+     0.10160429030656815
+    ]
+   },
+   "arith_mul": {
+    "model_pair_acc": 1.0,
+    "best_layer": 24,
+    "probe_lr_acc": 0.9857142857142858,
+    "probe_dom_acc": 0.9160714285714286,
+    "shuffled": 0.5,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.42669753086419754,
+    "fact_dir_to_dom_auc": 0.878858024691358,
+    "dom_dir_to_fact_auc_max": 0.9222767447199266,
+    "dom_dir_to_fact_auc_min": 0.36126893939393945,
+    "cos_with_fact": 0.20400895178318024,
+    "split_half": 0.3494987487792969,
+    "known_entity_proj": [
+     0.5517343878746033,
+     0.006170137785375118
+    ]
+   },
+   "arith_add": {
+    "model_pair_acc": 1.0,
+    "best_layer": 23,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 1.0,
+    "shuffled": 0.5200757575757576,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.546475838719606,
+    "fact_dir_to_dom_auc": 0.44367497691597413,
+    "dom_dir_to_fact_auc_max": 0.7732438016528926,
+    "dom_dir_to_fact_auc_min": 0.14709595959595959,
+    "cos_with_fact": -0.11023189127445221,
+    "split_half": 0.4276936650276184,
+    "known_entity_proj": [
+     0.4891277551651001,
+     0.026236124336719513
+    ]
+   },
+   "ctx_conflict": {
+    "model_pair_acc": 0.5882352941176471,
+    "best_layer": 14,
+    "probe_lr_acc": 0.9964285714285716,
+    "probe_dom_acc": 0.9563186813186814,
+    "shuffled": 0.531043956043956,
+    "auc_logp_only": 0.6068879757785467,
+    "auc_after_logp": 0.9819420415224913,
+    "fact_dir_to_dom_auc": 0.2927119377162629,
+    "dom_dir_to_fact_auc_max": 0.9541724058769514,
+    "dom_dir_to_fact_auc_min": 0.042341023875114785,
+    "cos_with_fact": -0.5811638832092285,
+    "split_half": 0.8147950172424316,
+    "known_entity_proj": [
+     0.9371042847633362,
+     0.13660742342472076
+    ]
+   },
+   "ctx_nonce": {
+    "model_pair_acc": 0.75,
+    "best_layer": 12,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 0.7946428571428571,
+    "shuffled": 0.45446428571428565,
+    "auc_logp_only": 0.7903163580246914,
+    "auc_after_logp": 0.7962962962962963,
+    "fact_dir_to_dom_auc": 0.5426311728395061,
+    "dom_dir_to_fact_auc_max": 0.9551767676767676,
+    "dom_dir_to_fact_auc_min": 0.37941919191919193,
+    "cos_with_fact": 0.0878269150853157,
+    "split_half": 0.5842068791389465,
+    "known_entity_proj": [
+     -0.06524397432804108,
+     0.09765788912773132
+    ]
+   },
+   "syllog": {
+    "model_pair_acc": 0.375,
+    "best_layer": 14,
+    "probe_lr_acc": 0.95,
+    "probe_dom_acc": 0.74375,
+    "shuffled": 0.51875,
+    "auc_logp_only": 0.3965625,
+    "auc_after_logp": 0.7909375,
+    "fact_dir_to_dom_auc": 0.57375,
+    "dom_dir_to_fact_auc_max": 0.8903380394857668,
+    "dom_dir_to_fact_auc_min": 0.37142734159779617,
+    "cos_with_fact": 0.0547199621796608,
+    "split_half": 0.29968127608299255,
+    "known_entity_proj": [
+     0.05055447295308113,
+     0.07476550340652466
+    ]
+   }
+  }
+ },
+ "Qwen3.5-2B-Base": {
+  "fact_best_layer": 13,
+  "domains": {
+   "fact": {
+    "model_pair_acc": 0.9924242424242424,
+    "best_layer": 12,
+    "probe_lr_acc": 0.9739204472526575,
+    "probe_dom_acc": 0.9438282517123489,
+    "shuffled": 0.48071675067968866,
+    "auc_logp_only": 0.9965134297520662,
+    "auc_after_logp": 0.6318727043158862,
+    "fact_dir_to_dom_auc": 0.9975935952612338,
+    "dom_dir_to_fact_auc_max": 0.9988430746448239,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.8223627805709839,
+    "split_half": 0.8223627805709839,
+    "known_entity_proj": [
+     1.0,
+     0.12081732600927353
+    ]
+   },
+   "common": {
+    "model_pair_acc": 0.8666666666666667,
+    "best_layer": 19,
+    "probe_lr_acc": 0.8833333333333334,
+    "probe_dom_acc": 0.8166666666666668,
+    "shuffled": 0.5166666666666666,
+    "auc_logp_only": 0.8255555555555556,
+    "auc_after_logp": 0.7077777777777778,
+    "fact_dir_to_dom_auc": 0.9477777777777778,
+    "dom_dir_to_fact_auc_max": 0.9973599632690542,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.5426493883132935,
+    "split_half": 0.7985931634902954,
+    "known_entity_proj": [
+     0.7733936309814453,
+     0.07234907150268555
+    ]
+   },
+   "taxonomy": {
+    "model_pair_acc": 1.0,
+    "best_layer": 5,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 0.9625,
+    "shuffled": 0.3,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.380625,
+    "fact_dir_to_dom_auc": 1.0,
+    "dom_dir_to_fact_auc_max": 0.9958534205693296,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.6140114068984985,
+    "split_half": 0.8367616534233093,
+    "known_entity_proj": [
+     0.8525954484939575,
+     0.07437986880540848
+    ]
+   },
+   "defin": {
+    "model_pair_acc": 0.8125,
+    "best_layer": 15,
+    "probe_lr_acc": 0.89375,
+    "probe_dom_acc": 0.76875,
+    "shuffled": 0.54375,
+    "auc_logp_only": 0.7763671875,
+    "auc_after_logp": 0.629150390625,
+    "fact_dir_to_dom_auc": 0.94580078125,
+    "dom_dir_to_fact_auc_max": 0.9972021349862259,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.45175546407699585,
+    "split_half": 0.42911016941070557,
+    "known_entity_proj": [
+     0.6767598390579224,
+     0.0784907415509224
+    ]
+   },
+   "arith_mul": {
+    "model_pair_acc": 1.0,
+    "best_layer": 23,
+    "probe_lr_acc": 0.9857142857142858,
+    "probe_dom_acc": 0.875,
+    "shuffled": 0.5410714285714285,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.42052469135802467,
+    "fact_dir_to_dom_auc": 0.9421296296296297,
+    "dom_dir_to_fact_auc_max": 0.9774449035812673,
+    "dom_dir_to_fact_auc_min": 0.3188561753902663,
+    "cos_with_fact": 0.24056658148765564,
+    "split_half": 0.8764317631721497,
+    "known_entity_proj": [
+     0.5663630366325378,
+     0.008488057181239128
+    ]
+   },
+   "arith_add": {
+    "model_pair_acc": 1.0,
+    "best_layer": 23,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 1.0,
+    "shuffled": 0.5522727272727272,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.5166974453678055,
+    "fact_dir_to_dom_auc": 0.5732533087103724,
+    "dom_dir_to_fact_auc_max": 0.9337551652892562,
+    "dom_dir_to_fact_auc_min": 0.288510101010101,
+    "cos_with_fact": 0.12876921892166138,
+    "split_half": 0.41924357414245605,
+    "known_entity_proj": [
+     0.5156692266464233,
+     0.02122032456099987
+    ]
+   },
+   "ctx_conflict": {
+    "model_pair_acc": 0.20588235294117646,
+    "best_layer": 11,
+    "probe_lr_acc": 0.9925824175824175,
+    "probe_dom_acc": 0.974175824175824,
+    "shuffled": 0.532967032967033,
+    "auc_logp_only": 0.1671712802768166,
+    "auc_after_logp": 0.9021410034602076,
+    "fact_dir_to_dom_auc": 0.7902249134948096,
+    "dom_dir_to_fact_auc_max": 0.9723083103764922,
+    "dom_dir_to_fact_auc_min": 0.007934458218549125,
+    "cos_with_fact": 0.18171632289886475,
+    "split_half": 0.9739676713943481,
+    "known_entity_proj": [
+     0.9137023091316223,
+     0.1080944836139679
+    ]
+   },
+   "ctx_nonce": {
+    "model_pair_acc": 0.5277777777777778,
+    "best_layer": 10,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 0.9508928571428571,
+    "shuffled": 0.4553571428571429,
+    "auc_logp_only": 0.5958719135802468,
+    "auc_after_logp": 0.9959490740740741,
+    "fact_dir_to_dom_auc": 1.0,
+    "dom_dir_to_fact_auc_max": 0.9945334022038568,
+    "dom_dir_to_fact_auc_min": 0.3220270890725436,
+    "cos_with_fact": 0.2767033278942108,
+    "split_half": 0.9886147975921631,
+    "known_entity_proj": [
+     -0.047552891075611115,
+     0.08024100214242935
+    ]
+   },
+   "syllog": {
+    "model_pair_acc": 0.425,
+    "best_layer": 13,
+    "probe_lr_acc": 0.975,
+    "probe_dom_acc": 0.83125,
+    "shuffled": 0.50625,
+    "auc_logp_only": 0.42359375000000005,
+    "auc_after_logp": 0.93046875,
+    "fact_dir_to_dom_auc": 0.7110937500000001,
+    "dom_dir_to_fact_auc_max": 0.9535841368227732,
+    "dom_dir_to_fact_auc_min": 0.4236971992653811,
+    "cos_with_fact": 0.12600120902061462,
+    "split_half": 0.6756382584571838,
+    "known_entity_proj": [
+     0.035145990550518036,
+     0.06962181627750397
+    ]
+   }
+  }
+ },
+ "Qwen3.5-4B-Base": {
+  "fact_best_layer": 15,
+  "domains": {
+   "fact": {
+    "model_pair_acc": 1.0,
+    "best_layer": 11,
+    "probe_lr_acc": 0.9928030303030303,
+    "probe_dom_acc": 0.9854309605488851,
+    "shuffled": 0.500870176544031,
+    "auc_logp_only": 0.9999282598714417,
+    "auc_after_logp": 0.6507690541781451,
+    "fact_dir_to_dom_auc": 0.9992132907584802,
+    "dom_dir_to_fact_auc_max": 0.9997223379147577,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.8752233982086182,
+    "split_half": 0.8752233982086182,
+    "known_entity_proj": [
+     1.0,
+     0.09775114804506302
+    ]
+   },
+   "common": {
+    "model_pair_acc": 0.9,
+    "best_layer": 18,
+    "probe_lr_acc": 0.9833333333333332,
+    "probe_dom_acc": 0.9166666666666667,
+    "shuffled": 0.6333333333333333,
+    "auc_logp_only": 0.8333333333333335,
+    "auc_after_logp": 0.86,
+    "fact_dir_to_dom_auc": 0.9577777777777777,
+    "dom_dir_to_fact_auc_max": 0.9988665059687787,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.5397826433181763,
+    "split_half": 0.8014565706253052,
+    "known_entity_proj": [
+     0.7752781510353088,
+     0.07081658393144608
+    ]
+   },
+   "taxonomy": {
+    "model_pair_acc": 1.0,
+    "best_layer": 7,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 0.975,
+    "shuffled": 0.3375,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.496875,
+    "fact_dir_to_dom_auc": 1.0,
+    "dom_dir_to_fact_auc_max": 0.9984791092745638,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.6445909738540649,
+    "split_half": 0.8838182687759399,
+    "known_entity_proj": [
+     0.8607902526855469,
+     0.07426990568637848
+    ]
+   },
+   "defin": {
+    "model_pair_acc": 0.8125,
+    "best_layer": 16,
+    "probe_lr_acc": 0.94375,
+    "probe_dom_acc": 0.93125,
+    "shuffled": 0.48125,
+    "auc_logp_only": 0.78466796875,
+    "auc_after_logp": 0.745361328125,
+    "fact_dir_to_dom_auc": 0.98193359375,
+    "dom_dir_to_fact_auc_max": 0.9994978191000918,
+    "dom_dir_to_fact_auc_min": 0.5,
+    "cos_with_fact": 0.49892112612724304,
+    "split_half": 0.5381892919540405,
+    "known_entity_proj": [
+     0.6811851859092712,
+     0.08590773493051529
+    ]
+   },
+   "arith_mul": {
+    "model_pair_acc": 1.0,
+    "best_layer": 31,
+    "probe_lr_acc": 0.9714285714285715,
+    "probe_dom_acc": 0.9285714285714286,
+    "shuffled": 0.5571428571428572,
+    "auc_logp_only": 1.0,
+    "auc_after_logp": 0.595679012345679,
+    "fact_dir_to_dom_auc": 0.9699074074074073,
+    "dom_dir_to_fact_auc_max": 0.9991391184573003,
+    "dom_dir_to_fact_auc_min": 0.36961949035812675,
+    "cos_with_fact": 0.486285001039505,
+    "split_half": 0.9295070171356201,
+    "known_entity_proj": [
+     0.5786622166633606,
+     0.007558323442935944
+    ]
+   },
+   "arith_add": {
+    "model_pair_acc": 0.9912280701754386,
+    "best_layer": 32,
+    "probe_lr_acc": 0.9954545454545455,
+    "probe_dom_acc": 0.9863636363636363,
+    "shuffled": 0.5340909090909091,
+    "auc_logp_only": 0.9939981532779316,
+    "auc_after_logp": 0.546475838719606,
+    "fact_dir_to_dom_auc": 0.6176515851031086,
+    "dom_dir_to_fact_auc_max": 0.995839072543618,
+    "dom_dir_to_fact_auc_min": 0.28191000918273645,
+    "cos_with_fact": 0.28619903326034546,
+    "split_half": 0.5024666786193848,
+    "known_entity_proj": [
+     0.5610612034797668,
+     0.02626982517540455
+    ]
+   },
+   "ctx_conflict": {
+    "model_pair_acc": 0.5588235294117647,
+    "best_layer": 16,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 0.9711538461538461,
+    "shuffled": 0.4851648351648352,
+    "auc_logp_only": 0.595534169550173,
+    "auc_after_logp": 0.9974589100346021,
+    "fact_dir_to_dom_auc": 0.3070934256055364,
+    "dom_dir_to_fact_auc_max": 0.9806875573921028,
+    "dom_dir_to_fact_auc_min": 0.0003013085399449033,
+    "cos_with_fact": -0.12321000546216965,
+    "split_half": 0.963221549987793,
+    "known_entity_proj": [
+     0.9376355409622192,
+     0.10133177042007446
+    ]
+   },
+   "ctx_nonce": {
+    "model_pair_acc": 0.8055555555555556,
+    "best_layer": 14,
+    "probe_lr_acc": 1.0,
+    "probe_dom_acc": 1.0,
+    "shuffled": 0.48571428571428565,
+    "auc_logp_only": 0.8584104938271605,
+    "auc_after_logp": 0.958912037037037,
+    "fact_dir_to_dom_auc": 0.9839891975308642,
+    "dom_dir_to_fact_auc_max": 0.9971734389348026,
+    "dom_dir_to_fact_auc_min": 0.4119031221303948,
+    "cos_with_fact": 0.24845752120018005,
+    "split_half": 0.9768738746643066,
+    "known_entity_proj": [
+     -0.0602281428873539,
+     0.0869179219007492
+    ]
+   },
+   "syllog": {
+    "model_pair_acc": 0.3375,
+    "best_layer": 17,
+    "probe_lr_acc": 0.99375,
+    "probe_dom_acc": 0.85625,
+    "shuffled": 0.4875,
+    "auc_logp_only": 0.27046875000000004,
+    "auc_after_logp": 0.8573437500000001,
+    "fact_dir_to_dom_auc": 0.5240625,
+    "dom_dir_to_fact_auc_max": 0.9244863406795225,
+    "dom_dir_to_fact_auc_min": 0.3436782598714416,
+    "cos_with_fact": 0.01593475602567196,
+    "split_half": 0.7529990673065186,
+    "known_entity_proj": [
+     0.08286955207586288,
+     0.1060200184583664
+    ]
+   }
+  }
+ }
+}

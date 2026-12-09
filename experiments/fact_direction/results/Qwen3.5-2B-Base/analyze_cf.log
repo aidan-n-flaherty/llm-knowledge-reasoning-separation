@@ -1,0 +1,76 @@
+Qwen3.5-2B-Base {'n_items': 2033, 'frac_prefers_true': 0.82439744220364, 'n_wrong': 357, 'frac_true_first_tok_lp_gt_m1': 0.08411214953271028}
+Qwen3.5-2B-Base obj L0: auc=0.498 matched=0.456 wrong=0.476 right=0.489 resid=0.484 shuf=0.500 beliefprobe_wrong=0.468
+Qwen3.5-2B-Base obj L1: auc=0.621 matched=0.552 wrong=0.518 right=0.662 resid=0.530 shuf=0.502 beliefprobe_wrong=0.487
+Qwen3.5-2B-Base obj L2: auc=0.658 matched=0.590 wrong=0.543 right=0.692 resid=0.547 shuf=0.503 beliefprobe_wrong=0.490
+Qwen3.5-2B-Base obj L3: auc=0.678 matched=0.575 wrong=0.454 right=0.734 resid=0.553 shuf=0.502 beliefprobe_wrong=0.459
+Qwen3.5-2B-Base obj L4: auc=0.739 matched=0.647 wrong=0.420 right=0.800 resid=0.611 shuf=0.508 beliefprobe_wrong=0.473
+Qwen3.5-2B-Base obj L5: auc=0.769 matched=0.660 wrong=0.440 right=0.825 resid=0.626 shuf=0.499 beliefprobe_wrong=0.445
+Qwen3.5-2B-Base obj L6: auc=0.779 matched=0.685 wrong=0.473 right=0.841 resid=0.658 shuf=0.487 beliefprobe_wrong=0.431
+Qwen3.5-2B-Base obj L7: auc=0.782 matched=0.700 wrong=0.529 right=0.842 resid=0.658 shuf=0.505 beliefprobe_wrong=0.359
+Qwen3.5-2B-Base obj L8: auc=0.808 matched=0.717 wrong=0.524 right=0.859 resid=0.665 shuf=0.498 beliefprobe_wrong=0.361
+Qwen3.5-2B-Base obj L9: auc=0.813 matched=0.704 wrong=0.541 right=0.854 resid=0.664 shuf=0.509 beliefprobe_wrong=0.373
+Qwen3.5-2B-Base obj L10: auc=0.819 matched=0.734 wrong=0.524 right=0.857 resid=0.674 shuf=0.494 beliefprobe_wrong=0.345
+Qwen3.5-2B-Base obj L11: auc=0.821 matched=0.728 wrong=0.496 right=0.866 resid=0.672 shuf=0.493 beliefprobe_wrong=0.339
+Qwen3.5-2B-Base obj L12: auc=0.816 matched=0.711 wrong=0.507 right=0.872 resid=0.665 shuf=0.502 beliefprobe_wrong=0.387
+Qwen3.5-2B-Base obj L13: auc=0.818 matched=0.721 wrong=0.535 right=0.878 resid=0.670 shuf=0.477 beliefprobe_wrong=0.429
+Qwen3.5-2B-Base obj L14: auc=0.824 matched=0.729 wrong=0.541 right=0.882 resid=0.676 shuf=0.503 beliefprobe_wrong=0.429
+Qwen3.5-2B-Base obj L15: auc=0.819 matched=0.704 wrong=0.571 right=0.874 resid=0.662 shuf=0.499 beliefprobe_wrong=0.426
+Qwen3.5-2B-Base obj L16: auc=0.808 matched=0.709 wrong=0.569 right=0.862 resid=0.657 shuf=0.509 beliefprobe_wrong=0.423
+Qwen3.5-2B-Base obj L17: auc=0.793 matched=0.676 wrong=0.532 right=0.845 resid=0.637 shuf=0.503 beliefprobe_wrong=0.429
+Qwen3.5-2B-Base obj L18: auc=0.795 matched=0.688 wrong=0.574 right=0.854 resid=0.638 shuf=0.497 beliefprobe_wrong=0.465
+Qwen3.5-2B-Base obj L19: auc=0.782 matched=0.681 wrong=0.580 right=0.833 resid=0.629 shuf=0.478 beliefprobe_wrong=0.443
+Qwen3.5-2B-Base obj L20: auc=0.772 matched=0.645 wrong=0.529 right=0.826 resid=0.621 shuf=0.500 beliefprobe_wrong=0.406
+Qwen3.5-2B-Base obj L21: auc=0.768 matched=0.656 wrong=0.543 right=0.832 resid=0.619 shuf=0.518 beliefprobe_wrong=0.395
+Qwen3.5-2B-Base obj L22: auc=0.767 matched=0.664 wrong=0.510 right=0.831 resid=0.625 shuf=0.500 beliefprobe_wrong=0.443
+Qwen3.5-2B-Base obj L23: auc=0.762 matched=0.663 wrong=0.510 right=0.837 resid=0.617 shuf=0.499 beliefprobe_wrong=0.420
+Qwen3.5-2B-Base obj L24: auc=0.754 matched=0.648 wrong=0.527 right=0.829 resid=0.603 shuf=0.494 beliefprobe_wrong=0.423
+Qwen3.5-2B-Base end L0: auc=0.500 matched=0.000 wrong=0.000 right=0.000 resid=0.500 shuf=0.500 beliefprobe_wrong=0.000
+Qwen3.5-2B-Base end L1: auc=0.565 matched=0.520 wrong=0.479 right=0.608 resid=0.520 shuf=0.500 beliefprobe_wrong=0.395
+Qwen3.5-2B-Base end L2: auc=0.611 matched=0.560 wrong=0.443 right=0.687 resid=0.529 shuf=0.499 beliefprobe_wrong=0.417
+Qwen3.5-2B-Base end L3: auc=0.621 matched=0.574 wrong=0.471 right=0.701 resid=0.530 shuf=0.495 beliefprobe_wrong=0.403
+Qwen3.5-2B-Base end L4: auc=0.626 matched=0.560 wrong=0.415 right=0.709 resid=0.539 shuf=0.497 beliefprobe_wrong=0.373
+Qwen3.5-2B-Base end L5: auc=0.687 matched=0.607 wrong=0.451 right=0.807 resid=0.570 shuf=0.499 beliefprobe_wrong=0.373
+Qwen3.5-2B-Base end L6: auc=0.757 matched=0.657 wrong=0.501 right=0.863 resid=0.622 shuf=0.503 beliefprobe_wrong=0.378
+Qwen3.5-2B-Base end L7: auc=0.771 matched=0.660 wrong=0.510 right=0.890 resid=0.622 shuf=0.514 beliefprobe_wrong=0.361
+Qwen3.5-2B-Base end L8: auc=0.774 matched=0.678 wrong=0.493 right=0.897 resid=0.626 shuf=0.507 beliefprobe_wrong=0.392
+Qwen3.5-2B-Base end L9: auc=0.786 matched=0.667 wrong=0.485 right=0.902 resid=0.620 shuf=0.498 beliefprobe_wrong=0.347
+Qwen3.5-2B-Base end L10: auc=0.798 matched=0.679 wrong=0.507 right=0.901 resid=0.632 shuf=0.496 beliefprobe_wrong=0.367
+Qwen3.5-2B-Base end L11: auc=0.812 matched=0.692 wrong=0.426 right=0.905 resid=0.650 shuf=0.486 beliefprobe_wrong=0.367
+Qwen3.5-2B-Base end L12: auc=0.799 matched=0.686 wrong=0.448 right=0.897 resid=0.638 shuf=0.491 beliefprobe_wrong=0.339
+Qwen3.5-2B-Base end L13: auc=0.807 matched=0.685 wrong=0.454 right=0.907 resid=0.652 shuf=0.493 beliefprobe_wrong=0.353
+Qwen3.5-2B-Base end L14: auc=0.803 matched=0.687 wrong=0.457 right=0.908 resid=0.649 shuf=0.504 beliefprobe_wrong=0.331
+Qwen3.5-2B-Base end L15: auc=0.798 matched=0.665 wrong=0.490 right=0.894 resid=0.636 shuf=0.501 beliefprobe_wrong=0.339
+Qwen3.5-2B-Base end L16: auc=0.801 matched=0.691 wrong=0.479 right=0.895 resid=0.647 shuf=0.491 beliefprobe_wrong=0.331
+Qwen3.5-2B-Base end L17: auc=0.798 matched=0.695 wrong=0.493 right=0.890 resid=0.648 shuf=0.502 beliefprobe_wrong=0.389
+Qwen3.5-2B-Base end L18: auc=0.795 matched=0.693 wrong=0.538 right=0.891 resid=0.640 shuf=0.502 beliefprobe_wrong=0.389
+Qwen3.5-2B-Base end L19: auc=0.796 matched=0.685 wrong=0.501 right=0.892 resid=0.650 shuf=0.515 beliefprobe_wrong=0.415
+Qwen3.5-2B-Base end L20: auc=0.785 matched=0.697 wrong=0.493 right=0.884 resid=0.641 shuf=0.500 beliefprobe_wrong=0.403
+Qwen3.5-2B-Base end L21: auc=0.780 matched=0.677 wrong=0.513 right=0.882 resid=0.637 shuf=0.493 beliefprobe_wrong=0.381
+Qwen3.5-2B-Base end L22: auc=0.776 matched=0.679 wrong=0.543 right=0.885 resid=0.635 shuf=0.504 beliefprobe_wrong=0.401
+Qwen3.5-2B-Base end L23: auc=0.779 matched=0.687 wrong=0.555 right=0.879 resid=0.640 shuf=0.489 beliefprobe_wrong=0.443
+Qwen3.5-2B-Base end L24: auc=0.771 matched=0.675 wrong=0.546 right=0.880 resid=0.629 shuf=0.505 beliefprobe_wrong=0.412
+Qwen3.5-2B-Base subj L0: real/fake=0.969 known/unknown=0.545 within-rel=0.550 shuf=0.531
+Qwen3.5-2B-Base subj L1: real/fake=0.993 known/unknown=0.579 within-rel=0.566 shuf=0.515
+Qwen3.5-2B-Base subj L2: real/fake=0.996 known/unknown=0.576 within-rel=0.537 shuf=0.498
+Qwen3.5-2B-Base subj L3: real/fake=0.997 known/unknown=0.636 within-rel=0.587 shuf=0.518
+Qwen3.5-2B-Base subj L4: real/fake=0.999 known/unknown=0.637 within-rel=0.571 shuf=0.478
+Qwen3.5-2B-Base subj L5: real/fake=0.999 known/unknown=0.634 within-rel=0.595 shuf=0.505
+Qwen3.5-2B-Base subj L6: real/fake=0.999 known/unknown=0.658 within-rel=0.607 shuf=0.510
+Qwen3.5-2B-Base subj L7: real/fake=0.999 known/unknown=0.679 within-rel=0.622 shuf=0.475
+Qwen3.5-2B-Base subj L8: real/fake=0.999 known/unknown=0.700 within-rel=0.638 shuf=0.483
+Qwen3.5-2B-Base subj L9: real/fake=0.999 known/unknown=0.719 within-rel=0.673 shuf=0.487
+Qwen3.5-2B-Base subj L10: real/fake=0.999 known/unknown=0.726 within-rel=0.682 shuf=0.471
+Qwen3.5-2B-Base subj L11: real/fake=0.999 known/unknown=0.702 within-rel=0.641 shuf=0.482
+Qwen3.5-2B-Base subj L12: real/fake=0.999 known/unknown=0.694 within-rel=0.613 shuf=0.490
+Qwen3.5-2B-Base subj L13: real/fake=0.999 known/unknown=0.716 within-rel=0.631 shuf=0.489
+Qwen3.5-2B-Base subj L14: real/fake=0.999 known/unknown=0.733 within-rel=0.647 shuf=0.482
+Qwen3.5-2B-Base subj L15: real/fake=0.999 known/unknown=0.720 within-rel=0.649 shuf=0.516
+Qwen3.5-2B-Base subj L16: real/fake=0.999 known/unknown=0.732 within-rel=0.649 shuf=0.516
+Qwen3.5-2B-Base subj L17: real/fake=0.999 known/unknown=0.695 within-rel=0.587 shuf=0.496
+Qwen3.5-2B-Base subj L18: real/fake=0.999 known/unknown=0.687 within-rel=0.597 shuf=0.495
+Qwen3.5-2B-Base subj L19: real/fake=0.999 known/unknown=0.670 within-rel=0.597 shuf=0.477
+Qwen3.5-2B-Base subj L20: real/fake=0.999 known/unknown=0.654 within-rel=0.596 shuf=0.464
+Qwen3.5-2B-Base subj L21: real/fake=0.999 known/unknown=0.640 within-rel=0.590 shuf=0.439
+Qwen3.5-2B-Base subj L22: real/fake=0.999 known/unknown=0.649 within-rel=0.601 shuf=0.447
+Qwen3.5-2B-Base subj L23: real/fake=0.999 known/unknown=0.682 within-rel=0.631 shuf=0.510
+Qwen3.5-2B-Base subj L24: real/fake=0.999 known/unknown=0.660 within-rel=0.615 shuf=0.493
