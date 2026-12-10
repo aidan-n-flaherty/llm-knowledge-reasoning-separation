@@ -60,6 +60,8 @@ def parse_args():
     p.add_argument("--n_edit", type=int, default=100)
     p.add_argument("--edit_steps", type=int, default=300)
     p.add_argument("--edit_lr", type=float, default=1e-3)
+    p.add_argument("--edit_params", choices=("all", "values"), default="all",
+                   help="memory parameters trained in the edit section: all (keys, queries, gates, values) or values only (Adi's / Louis's protocol)")
     p.add_argument("--skip", default="", help="comma-separated sections: table,lens,relearn,edit,nq,coqa")
     return p.parse_args()
 
@@ -247,13 +249,13 @@ def relearn_joint(model, chat, target, control, device, amp, ref_ids, lr, steps,
     return curve
 
 
-def train_memory_only(model, chat, examples, device, amp, steps, lr, bs=16, seed=0):
+def train_memory_only(model, chat, examples, device, amp, steps, lr, bs=16, seed=0, which="all"):
     """Copy of the model with every non-memory parameter frozen, trained with memory on (fact pass) on
-    `examples`. Returns the copy."""
+    `examples`. which="values" trains only the value tables. Returns the copy."""
     m = copy.deepcopy(model)
     for p in m.parameters():
         p.requires_grad_(False)
-    mem = m.memory_parameters()
+    mem = m.memory_parameters() if which == "all" else [mod.values.weight for mod in m.memory_modules()]
     for p in mem:
         p.requires_grad_(True)
     opt = torch.optim.AdamW(mem, lr=lr, weight_decay=0.0)
@@ -421,7 +423,8 @@ def main():
         pairs = [(ex, {"query": ex["query"], "answer": raw[(i + 1) % len(raw)]["answer"], "aliases": []}) for i, ex in enumerate(raw)]
         pairs = [(s_, c) for s_, c in pairs if T.normalize_answer(c["answer"]) != T.normalize_answer(s_["answer"])]
         changed_src, changed = [s_ for s_, _ in pairs], [c for _, c in pairs]
-        edit = {"n": ne, "steps": args.edit_steps, "lr": args.edit_lr, "memory_params": sum(p.numel() for p in model.memory_parameters())}
+        edit = {"n": ne, "steps": args.edit_steps, "lr": args.edit_lr, "params": args.edit_params,
+                "memory_params": sum(p.numel() for p in (model.memory_parameters() if args.edit_params == "all" else [mod.values.weight for mod in model.memory_modules()]))}
 
         def recall(m, exs, use_mem, n_gen=ne):
             r = tf_summary(m, chat, exs, device, amp, use_mem, ref_ids)
@@ -432,14 +435,14 @@ def main():
         edit["before"] = {"new_on": recall(model, new, True), "new_off": recall(model, new, False), "retention_on": recall(model, retention, True),
                           "changed_old_on": recall(model, changed_src, True)}
         # (a) new facts
-        m, losses = train_memory_only(model, chat, new, device, amp, args.edit_steps, args.edit_lr)
+        m, losses = train_memory_only(model, chat, new, device, amp, args.edit_steps, args.edit_lr, which=args.edit_params)
         edit["new"] = {"train_loss": losses, "new_on": recall(m, new, True), "new_off": recall(m, new, False), "retention_on": recall(m, retention, True),
                        "coqa_f1_on": gen_summary(m, chat, sets["coqa"][:64], device, amp, True, args.max_new)["f1"] if "coqa" in sets else None}
         print(f"  edit new: on em {edit['new']['new_on']['em']:.3f} acc1 {edit['new']['new_on']['first_token_acc']:.3f} | off refuse {edit['new']['new_off']['refusal_rate']:.3f} | retention em {edit['new']['retention_on']['em']:.3f} (before {edit['before']['retention_on']['em']:.3f})", flush=True)
         del m
         torch.cuda.empty_cache()
         # (b) changed facts: same questions, a different trained answer
-        m, losses = train_memory_only(model, chat, changed, device, amp, args.edit_steps, args.edit_lr)
+        m, losses = train_memory_only(model, chat, changed, device, amp, args.edit_steps, args.edit_lr, which=args.edit_params)
         edit["changed"] = {
             "n": len(changed), "train_loss": losses,
             "new_answer_on": recall(m, changed, True),

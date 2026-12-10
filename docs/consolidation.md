@@ -30,10 +30,10 @@ The four branches train different models on different data, so no number can be 
 | L6 | reading passages with memory on / swapped / off | CoQA on/off (now also shuffled) | open-book on/off | — |
 | utility task that is not a fact | 14 reading sets | CoQA F1 / NLL | FineWeb-Edu validation loss | arithmetic / comparison reasoning on/off, zero, shuffle |
 | L7 | logit-lens penalty on the answer token at every layer | — (now **measured**, not trained: `lens` section) | — | — |
-| L8 | MINE information gain per layer | — (no MI estimate anywhere on this branch) | — | — |
+| L8 | MINE information gain per layer | — in training; **measured** post hoc by `scripts/mi_probe.py`: a contrastive (InfoNCE) critic per layer, bits of answer information in the state, held-out trained vs never-seen | — | — |
 | extra | never-stored question + memory on → refusal | optional 4th pass (`--n_negative`) | — | `unknown` set (evaluated, not trained) |
 
-Everything in rows L3, L5, L7, L8 exists only on Aidan's branch; this branch now *measures* L3 and L7 on its saved models so his numbers have a column to land in.
+Everything in rows L3, L5, L7, L8 exists only on Aidan's branch as a *training* objective; this branch now *measures* L3, L7 and L8 on its saved models so his numbers have a column to land in. Our L8 measurement is a post-hoc critic, not MINE trained with the model: it is a lower bound on the same mutual information with a different estimator and a different cap, so compare the shape across layers and the trained-minus-never-seen gap, not the absolute bits.
 
 ## 3. Metric crosswalk → `shared_evals.py`
 
@@ -47,6 +47,7 @@ Everything in rows L3, L5, L7, L8 exists only on Aidan's branch; this branch now
 | leak | derivable: null-mode bits on trivia vs unseen | `leak` = NLL_off(never-seen) − NLL_off(trained), nats/value | — | `leak_bits_masked` = oracle_off − trained_off, bits/token, refusal-masked | `leak.tqa.bits_per_token_masked`, `.nats_per_answer`, `.first_token_acc_gap` (and `leak.nq.*`) |
 | still in the base? | MINE bits per layer; logit lens trained | relearning: fine-tune base on target+control bios, recall gap at 0/25/50/100 | — | relearning on trained facts only, NLL drop vs other trained / oracle / mismatched; post-relearn gap | `relearn.lr.<lr>.curve[*].gap_first_token_acc`, `gap_bits_per_token` (Louis's protocol, both his learning rates); `lens.*` (per-layer p(gold)) |
 | adding knowledge through memory only | — | `edit`: re-init a person's slot, train keys/values only, new vs old recall | `new_knowledge` / `changed_knowledge`: train value tables only | — | `edit.new.*` (never-seen facts), `edit.changed.*` (trained facts, other answer), retention |
+| answer information by layer | MINE critics trained with the model, bits per layer on test batches of 32 (cap 5 bits) | — | — | — | `mi.json`: InfoNCE critics trained post hoc on 3,000 facts, bits per layer on batches of 500 (cap 9 bits), held-out trained − never-seen, memory off and on |
 | reading comprehension cost | 14 sets × {on, swap, null} | open-book on/off, FineWeb val loss | reasoning on/off | CoQA F1 on/off, NLL on/off | `table.coqa.{on,off,shuffled}` (now with EM) |
 | never-seen question with memory on | `unseen` set acc / refuse | never-seen people recall off | `unknown` set | TQA validation refusal / hallucination | `table.tqa_unseen.on.*` |
 
@@ -69,7 +70,13 @@ cd /oscar/home/exu51/projects/llm-knowledge-reasoning-separation && sbatch scrip
 When the three jobs have finished (`squeue --me` is empty; logs in `logs/krs-shared-*.out`, `logs/krs-synth-*.out`):
 
 ```
-cd /oscar/home/exu51/projects/llm-knowledge-reasoning-separation && /oscar/home/exu51/opsd-venv/bin/python scripts/aggregate_shared.py --runs /oscar/scratch/exu51/krs-runs/w2 /oscar/scratch/exu51/krs-runs/w3 --synthetic /oscar/scratch/exu51/krs-runs/synthetic --out results/shared
+cd /oscar/home/exu51/projects/llm-knowledge-reasoning-separation && /oscar/home/exu51/opsd-venv/bin/python scripts/aggregate_shared.py --runs /oscar/scratch/exu51/krs-runs/w2 /oscar/scratch/exu51/krs-runs/w3 --synthetic /oscar/scratch/exu51/krs-runs/synthetic --extra shared_edit_values.json --out results/shared
+```
+
+A fourth job, `scripts/followup.sbatch`, runs after the lanes: the layer-wise answer-information probe (`mi.json`; answer-disjoint held-out and never-seen sets, see §5f) and the memory-only edit with values-only training (`shared_edit_values.json`, the protocol Adi and Louis use; the lanes trained every memory parameter). `SKIP_EDIT=1` reruns only the probe.
+
+```
+cd /oscar/home/exu51/projects/llm-knowledge-reasoning-separation && sbatch scripts/followup.sbatch
 ```
 
 `results/shared/summary.md` then holds the Aidan-style tables (one per set), the leak table in both units, the logit-lens rows, the relearning curves and the memory-only learning table; `results/shared/synthetic.md` holds Adi's benchmark for every design (mean ± sd over seeds) plus retrieval consistency.
@@ -104,6 +111,68 @@ Reading across (a) and (b) is legitimate only at the level of *pattern*: Louis's
 
 **(c) Aidan and Adi.** No numbers are committed on either branch. The `table` section gives our models in Aidan's exact format (bits/token, first-token accuracy, first-token refusal; on / shuffled / off), and `synthetic.md` gives all our designs on Adi's benchmark, including his own configuration (`pkm_replace-proposed`, `-pkm`, `vanilla-standard`), so his table can be reproduced and extended rather than compared from memory.
 
+**(d) The shared runs, results** (all 12 runs scored by 17:39; full tables in `results/shared/summary.md`; the layer-wise answer-information probe and the values-only edit are the follow-up job):
+
+| design | TQA leak, bits/tok masked (Louis unit: nats/answer) | relearn gap, first-token acc at step 25 / 50 (lr 3e-5) | shuffled memory: refuses / EM | never-seen question, memory on: refusal | CoQA EM on / off | memory-only new facts: EM / retention of old |
+|---|---|---|---|---|---|---|
+| vanilla (no memory) | +11.21 (+29.7) | +0.69 / +0.20 | n/a | 1.00 | 0.150 / 0.150 | n/a |
+| pkm_replace | +10.34 (+27.6) | +0.53 / +0.15 | **answers: 0.00 / 1.00** | 0.01 | 0.125 / 0.133 | 1.00 / 0.84 |
+| pkm_parallel s0 / s1 | +9.68 / +9.11 | +0.52 / +0.12 ; +0.46 / +0.08 | refuses: 1.00 / 0.00 | 0.01 / 0.00 | 0.142 / 0.142 ; 0.158 / 0.158 | 1.00 / 0.83 ; 1.00 / 0.82 |
+| tokmem | +10.41 (+27.7) | +0.42 / +0.08 | refuses: 1.00 / 0.00 | 0.00 | 0.133 / 0.133 | 0.99 / 0.59 |
+| hier | +10.83 (+28.8) | +0.46 / +0.07 | refuses: 1.00 / 0.00 | 0.00 | 0.150 / 0.150 | 0.99 / 0.81 |
+| attnmem | +9.27 (+24.2) | +0.53 / +0.08 | **answers: 0.00 / 1.00** | 0.00 | 0.125 / 0.117 | 1.00 / 0.42 |
+| latemem | +10.84 (+28.2) | +0.45 / +0.10 | refuses: 1.00 / 0.00 | 0.07 | 0.133 / 0.125 | 1.00 / 0.09 |
+| latemem_route s0 / s1 | **−0.20 (+0.04)** / **−0.41** | +0.01 / +0.11 ; +0.02 / −0.04 | refuses: 1.00 / 0.00 | 0.00 | 0.158 / 0.142 ; 0.150 / 0.158 | 0.99 / 0.00 ; 0.98 / 0.01 |
+| latemem_route, TQA-only 150 ep | **−0.13 (−1.2)** | +0.04 / +0.03 | refuses: 1.00 / 0.00 | 0.00 | 0.125 / 0.125 | 0.99 / 0.01 |
+| latemem_route, fourth pass | **+0.05 (+0.3)** | −0.01 / +0.07 | refuses: 1.00 / 0.00 | 0.38 | 0.150 / 0.158 | 0.96 / 0.01 |
+
+What the new probes add to what the report already said:
+
+- **Louis's relearning curve reproduces the suppression / absence split in his own protocol.** With memory off and frozen, fine-tuning on 100 trained + 100 never-seen facts together puts the trained group 0.42–0.53 ahead in first-token accuracy at step 25 for every unrouted design (0.69 for the no-memory control), and 0.01–0.04 ahead for the routed design. By step 100 both groups are at ceiling everywhere, so the curve's informative points are 25 and 50, as in his tables.
+- **In Louis's unit the routed design is at his oracle-memory level.** +0.04 nats per answer masked (his oracle arms: −0.17 to 0.00) against +24 to +30 for every other design (his no-memory control: +7.0 on much shorter answers). Nats per answer are length-sensitive when the trained and never-seen sets differ in answer length, so bits per token stays the primary number.
+- **Shuffled memory (Aidan's L3 case, never trained here) splits the designs two ways.** Five designs refuse every trained question when the value tables are permuted, exactly as with memory off. `pkm_replace` and `attnmem` keep answering correctly, EM 1.00, from unrelated memories: for them the memory read is a pure permission signal and the answer is entirely the base's. Both behaviours are suppression, but only the second one is visible without a likelihood probe.
+- **The logit lens is blind to suppressed knowledge.** With memory off, the gold answer token's probability read from every layer is 0.000 for every memory design, routed or not, while the leak and relearning probes separate them cleanly. Aidan's L7 penalises the lens quantity during training; this says a model can satisfy L7 while still holding the fact. The no-memory control, which emits the answer, shows the expected rise to 0.68 at the output.
+- **Memory-only learning works for every design, and locality depends on where the memory sits.** Training only memory parameters on 100 never-seen facts reaches EM 0.98–1.00 everywhere, with memory off still refusing them. Retention of untouched trained facts after that edit ranks `pkm_replace` 0.84 ≈ `pkm_parallel` 0.83 ≈ `hier` 0.81 > `tokmem` 0.59 > `attnmem` 0.42 > `latemem` 0.09 > `latemem_route` 0.00: the designs whose read is addressed by content keep their old facts, the logit-path designs are overwritten. That edit trained all memory parameters (keys, queries, gates, values). **The values-only variant, Adi's and Louis's protocol, behaves very differently**: with the addressing frozen, 300 steps at the same learning rate teach the 100 new facts to EM 0.00–0.33 only (`pkm_replace` 0.33, routed 0.07–0.30, everything else ≤0.10), retention stays 0.90–1.00 for every content-addressed design (and 0.01 for the routed ones, whose fixed addresses collide), and the changed-fact edit fails to displace the old answer (old-answer recall 0.26–0.98 after the edit). Adding knowledge through the memory alone therefore needs the addressing to move, and when it moves the old facts go with it unless the memory sits mid-layer and is addressed by content. Louis's edit avoids this by construction (the person id picks the slot); Adi's values-only edits on the toy show the same low new-fact recall (next section).
+- **CoQA EM** (new; the report had F1 only): 0.125–0.158 with memory on across designs, with on/off differences within ±0.016.
+
+**(e) Adi's synthetic benchmark on every design** (pilot preset, 4 layers, d=128, 1,200 steps, three seeds, mean ± sd; `results/shared/synthetic.md`; the full preset, 6 layers, d=256, 4,000 steps, one seed, follows when it finishes):
+
+| design (objective `proposed` = fact + reasoning + refusal passes) | facts, memory on | paraphrases, on | facts, off: refusal | zeroed values: paraphrase acc | shuffled values: paraphrase acc | unknown association, on: refusal | reasoning (held-out), on | new facts, values-only training: recall / retention |
+|---|---|---|---|---|---|---|---|---|
+| pkm_replace (Adi's configuration) | 1.00 | 0.99 | 1.00 | **0.99** | **0.98** | 0.00 | 0.54 | 0.14 / 0.86 |
+| pkm_parallel | 1.00 | 0.99 | 1.00 | 0.00 | 0.01 | 0.00 | 0.54 | 0.02 / 0.36 |
+| tokmem | 0.99 | 0.98 | 1.00 | 0.00 | 0.01 | 0.00 | 0.53 | 0.02 / 0.43 |
+| hier | 1.00 | 0.98 | 1.00 | 0.00 | 0.32 ± 0.45 | 0.00 | 0.54 | 0.02 / 0.51 |
+| attnmem | 1.00 | 0.99 | 1.00 | 0.00 | **0.99** | 0.00 | 0.55 | 0.01 / 0.29 |
+| latemem | 0.99 | 0.98 | 1.00 | 0.00 | 0.00 | 0.00 | 0.54 | 0.03 / 0.61 |
+| latemem_route | **0.04** | 0.03 | 1.00 | 0.00 | 0.00 | 0.00 | 0.55 | 0.02 / 0.03 |
+| no memory (`standard`) | 0.98 | 0.95 | n/a | n/a | n/a | 0.00 | 0.53 | n/a |
+| any design, objective `pkm` (no refusal pass) | 0.98–1.00 | 0.96–0.98 | **0.00** (answers with memory off: 0.97–1.00) | 0.95–0.98 | 0.95–0.98 | 0.00 | 0.52–0.55 | — |
+
+Read with the large-model table: the toy reproduces every qualitative result. Without the refusal pass the facts go into the base and the memory is irrelevant; with it, every design answers on and refuses off, including on held-out paraphrases; zeroing or shuffling the memory makes most designs refuse while `pkm_replace` (and, under shuffle, `attnmem`) keep answering, the same two pure-permission designs as on the real data; no design refuses an unknown association with memory on; reasoning is untouched by any intervention; values-only training of new facts reaches 0.01–0.14 recall. The routed design fails to learn the toy facts in 1,200 steps (0.04), the small-scale form of its slow addressing; the full preset tests whether 4,000 steps change that. Retrieval consistency (Jaccard of slots read across paraphrases vs unrelated questions) is in the same file.
+
+**(f) Answer information by layer, the report's L8 measured post hoc** (`scripts/mi_probe.py`; InfoNCE critics trained on 3,000 trained facts, scored on 390 held-out trained facts whose answer strings never occur among the critic's training facts, and on 390 never-seen facts; bits, lower bound, cap 8.6; memory off unless stated; full rows in `results/shared/summary.md`):
+
+| design | after block 1 | block 6 | block 12 | output state, off | output state, on | never-seen, any layer |
+|---|---|---|---|---|---|---|
+| vanilla (no memory) | 3.7 | 5.6 | 5.9 | 5.8 | 5.8 | 0.0 |
+| pkm_replace | 3.5 | 5.6 | 5.6 | 5.6 | 5.6 | 0.0 |
+| pkm_parallel s0 / s1 | 4.1 / 2.5 | 5.4 / 5.1 | 5.4 / 5.3 | 5.4 / 5.2 | 5.6 / 5.5 | 0.0 |
+| tokmem | 3.4 | 5.4 | 5.5 | 5.5 | 5.5 | 0.0 |
+| hier | 3.7 | 5.6 | 5.6 | 5.8 | 5.6 | 0.0 |
+| attnmem | 2.4 | 5.5 | 5.6 | 5.6 | 5.5 | 0.0 |
+| latemem | 3.6 | 4.4 | 4.6 | 4.7 | 4.2 | 0.0 |
+| latemem_route s0 / s1 | 0.6 / 0.1 | 1.6 / 1.5 | 2.5 / 2.5 | 2.5 / 2.6 | 3.2 / 3.0 | 0.0 |
+| latemem_route, fourth pass | 1.0 | 1.9 | 2.9 | 2.8 | 3.5 | 0.0 |
+| latemem_route, TQA-only 150 ep | 2.0 | 3.7 | 4.1 | 4.0 | 4.3 | 0.0 |
+
+Three things to read off this, and one caution.
+
+- **Every unrouted memory design carries as much decodable answer information in its base as the no-memory control**: 5.4–5.8 bits at the output with memory off, against 5.8 for a model that simply emits the answer. The refusal is a decision made on top of a state that still identifies the answer. This is the layer-wise form of the leak result, and it is what the logit lens could not see.
+- **The routed design's base carries about half as much** (2.5–2.6 bits at the output), and it accumulates gradually across the twelve blocks instead of being present after block 1. Memory on adds about 0.6 bits at the output state, where the logit-path read enters. Longer training raises the base's share (4.0 bits after 150 epochs TQA-only), so routing reduces but does not eliminate what a critic can decode.
+- **Mid-layer memories do not change the profile**: the curves of `pkm_parallel`, `tokmem`, `hier` and `attnmem` are the control's curve, including before their first memory layer (block 1 precedes memory layer 3 in every design). Whatever the memory contributes at layers 3, 7 and 11 is already predictable from the base's own state.
+- **Caution on the floor.** Never-seen facts score 0.0 at every layer in every model, including the control, which cannot mean that a trained model's question representation carries no information about the answer's type. In a from-scratch model the never-seen answers' token embeddings were never trained as output targets, so the answer vector itself is unstructured for them; the never-seen row is therefore not a usable floor, and part of the 2.5 bits in the routed base is presumably generic question-to-answer-type regularity rather than stored facts. The likelihood leak (−0.2 bits) and the flat relearning curve remain the evidence that the routed base does not hold the specific facts; the critic shows what is *decodable*, which is also what MINE measures. Aidan's critics face the same ambiguity, which is worth a sentence next to his L8 numbers.
+
 ## 6. Should we re-pretrain on Aidan's setup? No, not before the deadline
 
 - **Compute.** His loop is 16 layers at context 1024, batch 32 × 4 accumulation, 100 epochs over tens of thousands of facts, with five forward/backward passes per micro-step (`micro_step` in his `train.py`: recall with memory on; a refusal pass with null or swapped memory; an unlikelihood "leak" pass on the same examples; a never-seen refusal pass; a reading pass in a random mode) plus the MINE critics. Against this branch's 12 layers, context 256, 7,000 facts, three passes and 50 epochs, that is between one and two orders of magnitude more compute per model, for eight models, on a two-GPU allocation. One of our runs already takes 2.5 h.
@@ -120,7 +189,7 @@ Reading across (a) and (b) is legitimate only at the level of *pattern*: Louis's
 
 - The `shuffled` mode is a post-hoc intervention on this branch (never trained), whereas Aidan trains L3 against swapped memory; a model trained on L3 is expected to refuse under shuffle, ours is not.
 - `first_token_acc` on TriviaQA is unrestricted top-1 over 128k tokens; Louis's recall is top-1 over a handful of candidates. Use the gaps (trained minus never-seen), not the levels, when reading across.
-- `nats_per_answer` excludes `<eot>`; `bits_per_token` includes it, to stay consistent with `results.json`.
+- `nats_per_answer` excludes `<eot>`; `bits_per_token` includes it, to stay consistent with `results.json`. Nats per answer are sensitive to answer length, so when the trained and never-seen samples differ in length the per-answer leak can disagree in sign with the per-token leak at small values (seed 1 of the routed design: −0.41 bits/token, +3.7 nats/answer). Louis's values are near-constant in length; ours are not.
 - The memory-only `edit` uses one learning rate (1e-3) and 300 steps for every design; `latemem_route` learned addresses slowly in training, so a low new-fact recall there may be a learning-rate effect rather than a capacity limit. The training-loss curve is saved alongside.
 - NQ passages are scored teacher-forced only in the shared table (generation EM/F1 for passages is in `results.json`); the NQ leak row of `latemem_route` is vacuous because it recalled no passages.
 - The synthetic benchmark's other designs get `mem_keys²` slots like the PKM designs; `attnmem` is dense attention over that many slots and `hier` uses `mem_keys` clusters × `mem_keys` slots, so slot budgets match but parameter counts do not exactly.

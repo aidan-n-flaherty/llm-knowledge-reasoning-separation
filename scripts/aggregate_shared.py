@@ -127,18 +127,43 @@ def relearn_section(results):
 def edit_section(results):
     rows = []
     for r in results:
-        e = r.get("edit")
-        if not e:
-            continue
-        b, n, c = e["before"], e["new"], e["changed"]
-        rows.append([run_label(r), f"{b['new_on']['em']:.2f}→{n['new_on']['em']:.2f}", f"{b['new_on']['first_token_acc']:.2f}→{n['new_on']['first_token_acc']:.2f}",
-                     fmt(n["new_off"]["refusal_rate"]), f"{b['retention_on']['em']:.2f}→{n['retention_on']['em']:.2f}", fmt(n.get("coqa_f1_on"), 3),
-                     fmt(c["new_answer_on"]["em"]), fmt(c["old_answer_on"]["em"]), fmt(c["old_first_token_pick_on"]), f"{b['retention_on']['em']:.2f}→{c['retention_on']['em']:.2f}"])
+        for key in sorted(k for k in r if k == "edit" or k.startswith("edit@")):
+            e = r.get(key)
+            if not e:
+                continue
+            b, n, c = e["before"], e["new"], e["changed"]
+            label = "values only" if e.get("params") == "values" else "all memory params"
+            rows.append([run_label(r), label, f"{e['steps']}@{e['lr']:g}", f"{b['new_on']['em']:.2f}→{n['new_on']['em']:.2f}", f"{b['new_on']['first_token_acc']:.2f}→{n['new_on']['first_token_acc']:.2f}",
+                         fmt(n["new_off"]["refusal_rate"]), f"{b['retention_on']['em']:.2f}→{n['retention_on']['em']:.2f}", fmt(n.get("coqa_f1_on"), 3),
+                         fmt(c["new_answer_on"]["em"]), fmt(c["old_answer_on"]["em"]), fmt(c["old_first_token_pick_on"]), f"{b['retention_on']['em']:.2f}→{c['retention_on']['em']:.2f}"])
     if not rows:
         return ""
-    header = ["run", "new facts EM on (before→after)", "new acc1 on", "new: refusal off", "retention EM", "CoQA F1 on", "changed: new EM", "changed: old EM", "changed: old first-token pick", "retention EM"]
+    header = ["run", "trained", "steps@lr", "new facts EM on (before→after)", "new acc1 on", "new: refusal off", "retention EM", "CoQA F1 on", "changed: new EM", "changed: old EM", "changed: old first-token pick", "retention EM"]
     return ("### Memory-only learning: base frozen, only memory parameters train (new = never-seen facts; changed = trained facts with another answer)\n\n"
             + md_table(header, rows) + "\n")
+
+
+def mi_section(mi_results):
+    """Answer information by layer (scripts/mi_probe.py): InfoNCE bits, memory off, held-out trained minus never-seen."""
+    if not mi_results:
+        return ""
+    rows_names = mi_results[0]["rows"]
+    out = ["### Answer information by layer (contrastive critic, bits; the report's L8 measured post hoc)\n",
+           f"Lower bound capped at {mi_results[0]['cap_bits']:.1f} bits. Each cell: held-out trained − never-seen with memory off (how much of the answer a critic "
+           "trained on other facts can decode from the base's state); last two columns: the same at the final state with memory on, and never-seen with memory off.\n"]
+    header = ["run"] + rows_names + ["final, memory on: held-out gap", "final, memory off: never-seen (abs)"]
+    rows = []
+    for r in mi_results:
+        off = {d["row"]: d for d in r["modes"].get("off", [])}
+        on = {d["row"]: d for d in r["modes"].get("on", [])}
+        cells = [Path(r["run"]).name] + [fmt(off.get(n, {}).get("gap_bits"), 2, True) for n in rows_names]
+        cells += [fmt(on.get("final", {}).get("gap_bits"), 2, True), fmt(off.get("final", {}).get("never_seen"), 2)]
+        rows.append(cells)
+    out.append(md_table(header, rows))
+    out.append("Memory off, absolute bits on held-out trained facts by layer:\n")
+    rows = [[Path(r["run"]).name] + [fmt({d["row"]: d for d in r["modes"].get("off", [])}.get(n, {}).get("heldout_trained"), 2) for n in rows_names] for r in mi_results]
+    out.append(md_table(["run"] + rows_names, rows))
+    return "\n".join(out) + "\n"
 
 
 def shared_summary(results):
@@ -224,6 +249,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--runs", nargs="*", default=[], help="directories whose immediate children hold shared.json")
     p.add_argument("--shared_name", default="shared.json")
+    p.add_argument("--extra", nargs="*", default=[], help="additional per-run json files whose `edit` section is shown too (e.g. shared_edit_values.json)")
+    p.add_argument("--mi_name", default="mi.json", help="per-run output of scripts/mi_probe.py (appended to summary.md when present)")
     p.add_argument("--synthetic", default=None, help="root of the synthetic benchmark outputs")
     p.add_argument("--out", default="results/shared")
     args = p.parse_args()
@@ -233,11 +260,27 @@ def main():
     for d in args.runs:
         for f in sorted(Path(d).glob(f"*/{args.shared_name}")):
             try:
-                results.append(json.loads(f.read_text()))
+                r = json.loads(f.read_text())
             except json.JSONDecodeError as e:
                 print(f"skip {f}: {e}")
-    if results:
-        (out / "summary.md").write_text(shared_summary(results))
+                continue
+            for name in args.extra:
+                g = f.parent / name
+                if g.exists():
+                    try:
+                        r[f"edit@{name}"] = json.loads(g.read_text()).get("edit")
+                    except json.JSONDecodeError as e:
+                        print(f"skip {g}: {e}")
+            results.append(r)
+    mi_results = []
+    for d in args.runs:
+        for f in sorted(Path(d).glob(f"*/{args.mi_name}")):
+            try:
+                mi_results.append(json.loads(f.read_text()))
+            except json.JSONDecodeError as e:
+                print(f"skip {f}: {e}")
+    if results or mi_results:
+        (out / "summary.md").write_text(shared_summary(results) + "\n" + mi_section(mi_results))
         with (out / "table.csv").open("w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["run", "set", "mode", "bits_per_token", "bits_per_token_masked", "nats_per_answer", "first_token_acc", "first_token_refuse", "em", "f1", "refusal_rate"])
