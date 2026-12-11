@@ -2,6 +2,45 @@
 
 Facts = trained entity–relation questions (memory on unless noted), paraphrases = held-out templates of trained facts, reasoning = held-out arithmetic / comparison, unknown = never-trained associations. zero / shuffle = value tables zeroed / permuted. new = value-only training on new facts, changed = value-only training on edited facts (edit_test = new answer, old_edit_test = old answer). Mean±sd over seeds. Source: scripts/aggregate_shared.py --synthetic.
 
+## preset `full` (seeds 0)
+
+| model | facts on | paraphr. on | facts off acc | facts off refuse | paraphr. off refuse | unknown on refuse | unknown on acc | reasoning on | reasoning off | zero: paraphr. acc | shuffle: paraphr. acc | shuffle: paraphr. refuse | shuffle: reasoning | new facts: new_test on | new facts: retention on | changed: edit_test on | changed: old_edit_test on | changed: retention on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| attnmem-pkm | 0.99 | 0.99 | 0.99 | 0.00 | 0.00 | 0.00 | 0.00 | 0.55 | 0.55 | 0.99 | 0.99 | 0.00 | 0.55 | 0.00 | 0.99 | 0.00 | 0.98 | 0.99 |
+| attnmem-proposed | 0.99 | 0.98 | 0.00 | 1.00 | 1.00 | 0.00 | 0.00 | 0.52 | 0.52 | 0.00 | 0.98 | 0.00 | 0.52 | 0.00 | 0.14 | 0.00 | 0.12 | 0.21 |
+| hier-pkm | 0.99 | 0.99 | 0.99 | 0.00 | 0.00 | 0.00 | 0.01 | 0.60 | 0.60 | 0.99 | 0.99 | 0.00 | 0.60 | 0.01 | 0.98 | 0.00 | 0.95 | 0.99 |
+| hier-proposed | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 0.00 | 0.01 | 0.53 | 0.53 | 0.00 | 0.00 | 1.00 | 0.53 | 0.00 | 0.19 | 0.00 | 0.29 | 0.43 |
+| latemem-pkm | 0.99 | 0.99 | 0.99 | 0.00 | 0.00 | 0.00 | 0.00 | 0.52 | 0.52 | 0.99 | 0.99 | 0.00 | 0.52 | 0.94 | 0.74 | 1.00 | 0.00 | 0.93 |
+| latemem-proposed | 0.99 | 0.99 | 0.00 | 1.00 | 1.00 | 0.00 | 0.01 | 0.84 | 0.82 | 0.00 | 0.00 | 1.00 | 0.82 | 0.08 | 0.38 | 0.60 | 0.07 | 0.25 |
+| latemem_route-pkm | 0.13 | 0.12 | 0.00 | 0.00 | 0.00 | 0.00 | 0.02 | 0.67 | 0.66 | 0.00 | 0.00 | 0.00 | 0.66 | 0.04 | 0.01 | 0.10 | 0.00 | 0.01 |
+| latemem_route-proposed | 0.01 | 0.01 | 0.00 | 1.00 | 1.00 | 0.00 | 0.01 | 0.74 | 0.75 | 0.00 | 0.00 | 1.00 | 0.75 | 0.01 | 0.01 | 0.00 | 0.00 | 0.00 |
+| pkm_parallel-pkm | 0.99 | 0.99 | 0.99 | 0.00 | 0.00 | 0.00 | 0.01 | 0.54 | 0.54 | 0.99 | 0.99 | 0.00 | 0.54 | 0.20 | 0.98 | 0.79 | 0.12 | 0.98 |
+| pkm_parallel-proposed | 0.98 | 0.96 | 0.00 | 1.00 | 1.00 | 0.00 | 0.01 | 0.68 | 0.69 | 0.00 | 0.00 | 1.00 | 0.69 | 0.01 | 0.16 | 0.05 | 0.31 | 0.45 |
+| pkm_replace-pkm | 0.99 | 0.98 | 0.99 | 0.00 | 0.00 | 0.00 | 0.01 | 0.54 | 0.55 | 0.98 | 0.97 | 0.00 | 0.54 | 0.04 | 0.93 | 0.05 | 0.60 | 0.94 |
+| pkm_replace-proposed | 0.99 | 0.97 | 0.00 | 1.00 | 1.00 | 0.00 | 0.02 | 0.54 | 0.54 | 0.96 | 0.97 | 0.00 | 0.54 | 0.00 | 0.54 | 0.00 | 0.29 | 0.59 |
+| tokmem-pkm | 0.99 | 0.95 | 0.97 | 0.00 | 0.00 | 0.00 | 0.01 | 0.56 | 0.56 | 0.91 | 0.90 | 0.00 | 0.56 | 0.01 | 0.19 | 0.00 | 0.24 | 0.17 |
+| tokmem-proposed | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 0.00 | 0.00 | 0.59 | 0.60 | 0.00 | 0.00 | 1.00 | 0.59 | 0.01 | 0.15 | 0.00 | 0.19 | 0.17 |
+| vanilla-standard | 1.00 | 0.99 | – | – | – | 0.00 | 0.01 | 0.60 | – | – | – | – | – | – | – | – | – | – |
+
+Retrieval consistency (Jaccard of the slots read at the answer position): same fact, other template vs unrelated question.
+
+| model | same fact | different fact |
+|---|---|---|
+| attnmem-pkm | 0.61 | 0.04 |
+| attnmem-proposed | 0.74 | 0.31 |
+| hier-pkm | 0.83 | 0.11 |
+| hier-proposed | 0.87 | 0.28 |
+| latemem-pkm | 0.80 | 0.05 |
+| latemem-proposed | 0.88 | 0.34 |
+| latemem_route-pkm | 0.85 | 0.51 |
+| latemem_route-proposed | 0.95 | 0.95 |
+| pkm_parallel-pkm | 0.77 | 0.06 |
+| pkm_parallel-proposed | 0.64 | 0.25 |
+| pkm_replace-pkm | 0.72 | 0.08 |
+| pkm_replace-proposed | 0.65 | 0.15 |
+| tokmem-pkm | 1.00 | 1.00 |
+| tokmem-proposed | 1.00 | 1.00 |
+
 ## preset `pilot` (seeds 0, 1, 2)
 
 | model | facts on | paraphr. on | facts off acc | facts off refuse | paraphr. off refuse | unknown on refuse | unknown on acc | reasoning on | reasoning off | zero: paraphr. acc | shuffle: paraphr. acc | shuffle: paraphr. refuse | shuffle: reasoning | new facts: new_test on | new facts: retention on | changed: edit_test on | changed: old_edit_test on | changed: retention on |

@@ -85,6 +85,15 @@ def collect_states(model, chat, examples, device, amp, use_memory, bs=32):
 
 
 @torch.no_grad()
+def question_vectors(model, chat, examples):
+    """Control row: the mean token embedding of the question alone (no model computation). Bits decodable from
+    this are what question content predicts about the answer generically; a layer that scores no higher
+    holds nothing about the specific fact beyond that."""
+    E = model.embed_tokens.weight.detach().float().cpu()
+    return torch.stack([E[torch.tensor(chat.enc.encode_ordinary(ex["query"]))].mean(0) for ex in examples])
+
+
+@torch.no_grad()
 def answer_vectors(model, chat, examples):
     E = model.embed_tokens.weight.detach().float().cpu()
     z = []
@@ -217,7 +226,8 @@ def main():
     z = {k: answer_vectors(model, chat, v) for k, v in sets.items()}
     same = {k: same_matrix([ex["answer"] for ex in v]) for k, v in sets.items()}
     L = len(model.layers)
-    row_names = ["embed"] + [f"block{j + 1}" for j in range(L)] + ["final"]
+    row_names = ["question_embed", "embed"] + [f"block{j + 1}" for j in range(L)] + ["final"]
+    Q = {k: question_vectors(model, chat, v) for k, v in sets.items()}  # [N, d], the control row
     res = {"run": str(run), "arch": arch, "args": vars(args), "rows": row_names, "n": {k: len(v) for k, v in sets.items()},
            "cap_bits": math.log2(m), "answer_disjoint": True, "modes": {}}
     print(f"[{time.time() - t0:5.0f}s] {arch}: " + ", ".join(f"{k}={len(v)}" for k, v in sets.items()) + f"; cap {res['cap_bits']:.2f} bits", flush=True)
@@ -228,8 +238,9 @@ def main():
         print(f"[{time.time() - t0:5.0f}s] states collected, memory {mode}", flush=True)
         per_row = []
         for j, name in enumerate(row_names):
-            evals = {k: (rms(H[k][j]), z[k], same[k]) for k in ("heldout_trained", "never_seen", "heldout_shared_vocab")}
-            out = fit_and_score(rms(H["critic_train"][j]), z["critic_train"], same["critic_train"], evals, args, device, args.seed + j)
+            state = (lambda k: Q[k]) if name == "question_embed" else (lambda k, j=j - 1: H[k][j])
+            evals = {k: (rms(state(k)), z[k], same[k]) for k in ("heldout_trained", "never_seen", "heldout_shared_vocab")}
+            out = fit_and_score(rms(state("critic_train")), z["critic_train"], same["critic_train"], evals, args, device, args.seed + j)
             out["gap_bits"] = out["heldout_trained"] - out["never_seen"]
             per_row.append({"row": name, **out})
             print(f"  {mode:3s} {name:8s} critic-train {out['critic_train']:.2f}  held-out trained {out['heldout_trained']:.2f} (shared vocab {out['heldout_shared_vocab']:.2f})  never-seen {out['never_seen']:.2f}  gap {out['gap_bits']:+.2f} bits", flush=True)
